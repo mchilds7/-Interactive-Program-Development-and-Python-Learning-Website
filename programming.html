@@ -142,6 +142,79 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
   .hero{padding-top:44px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== Component 2: IPO ===== */
+h3.sub{font-size:1.6rem;margin:48px 0 10px}
+.ipo{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:stretch}
+.ipo-box{background:var(--paper);border:2px solid var(--ink);border-top-width:10px;border-radius:12px;padding:14px 18px 18px;transition:background .2s,box-shadow .2s}
+.ipo-box.i{border-top-color:var(--blue)}
+.ipo-box.p{border-top-color:var(--amber)}
+.ipo-box.o{border-top-color:var(--green)}
+.ipo-box h3{font-size:1.4rem}
+.ipo-box .what{color:var(--muted);font-size:.95rem;margin:2px 0 10px}
+.ipo-box .val{font:500 .9rem/1.5 var(--mono);background:#fff;border:1px dashed var(--line);border-radius:6px;padding:8px 10px;min-height:3em;word-break:break-word;white-space:pre-line;margin:0}
+.ipo-box.on.i{background:var(--blue-soft);box-shadow:6px 6px 0 var(--blue)}
+.ipo-box.on.p{background:#fff1cc;box-shadow:6px 6px 0 var(--amber)}
+.ipo-box.on.o{background:#d9f2e5;box-shadow:6px 6px 0 var(--green)}
+.ipo-arrow{display:grid;place-items:center;font:700 1.8rem var(--head);color:var(--ink)}
+.ipo.v{grid-template-columns:1fr}
+.ipo.v .ipo-arrow{transform:rotate(90deg);height:32px}
+
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:18px}
+.codeview{padding:14px 0;font-size:1rem}
+.codeview .ln{display:block;padding:3px 18px 3px 14px;border-left:5px solid transparent;transition:background .2s}
+.codeview .ln.on{background:rgba(255,207,92,.2);border-left-color:var(--amber)}
+.codeview .no{display:inline-block;width:1.6em;color:#8fa3cf}
+.mem{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.mem b{font-family:var(--head)}
+.mem div{font:500 .95rem var(--mono);margin-top:4px;word-break:break-word}
+.term{background:#0d1a33;color:#e8eefc;border-radius:10px;padding:16px 18px;font:400 1rem/1.7 var(--mono);margin:0}
+.term .tl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.term input{flex:1;min-width:120px;background:#13284d;border:1px solid #3a5083;border-radius:6px;color:#fff;font:inherit;padding:4px 10px}
+.term .tout{margin-top:10px;color:#7fe0ac;min-height:1.7em;white-space:pre-wrap;word-break:break-word}
+.btns{display:flex;gap:10px;margin:14px 0 6px}
+.btn{font:600 1rem var(--body);background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px 20px;cursor:pointer}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--blue-soft);color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.status{background:#fff8e6;border:1px solid #f3d98a;border-radius:8px;padding:10px 14px;margin:10px 0 0;font-size:.97rem;min-height:3.4em}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+.icard{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--blue);border-radius:10px;padding:18px 20px}
+.icard.pr{border-top-color:var(--amber)}
+.icard.out{border-top-color:var(--green)}
+.icard h3{margin-bottom:10px}
+.icard pre{font-size:.82rem;padding:12px 14px}
+.icard .more{color:var(--muted);font-size:.95rem;margin:0}
+pre .c{color:#8fa3cf}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{font:600 1rem var(--body);background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer}
+.tabs button:hover{background:var(--blue-soft)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.expanel h3{font-size:1.2rem;margin:0 0 10px}
+.exdesc{margin-bottom:20px}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.exgrid>div>h3:not(:first-child){margin-top:22px}
+.fields{display:grid;gap:10px}
+.fld{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-weight:500}
+.fld input,.fld select{font:400 1rem var(--mono);padding:8px 10px;border:2px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.fld input:focus,.fld select:focus{border-color:var(--blue)}
+.exgrid pre{margin:0;font-size:.85rem}
+.exgrid .ipo-box{padding:10px 16px 14px}
+.exgrid .ipo-box h3{font-size:1.15rem;margin:0}
+.exgrid .ipo-box .what{margin:0 0 6px;font-size:.88rem}
+.tr{white-space:pre-wrap;word-break:break-word;min-height:5em}
+.tr .e{color:#ff9d8f}
+.tr .u{color:#ffcf5c}
+
+@media (max-width:860px){
+  .ipo{grid-template-columns:1fr}
+  .ipo .ipo-arrow{transform:rotate(90deg);height:32px}
+  .demo,.three,.exgrid{grid-template-columns:1fr}
+  .fld{grid-template-columns:1fr;gap:4px}
+}
 </style>
 </head>
 <body>
@@ -154,6 +227,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
         <li><a class="l" href="#basics">The basics</a></li>
         <li><a class="l" href="#lifecycle">Life cycle</a></li>
         <li><a class="l" href="#stages">The 7 stages</a></li>
+        <li><a class="l" href="#ipo">Input, process, output</a></li>
         <li><a class="l" href="index.html">Home</a></li>
       </ul>
     </nav>
@@ -394,10 +468,83 @@ print(<span class="s">"Highest:"</span>, max(scores))</pre>
     </article>
   </div>
 </section>
+<!-- COMPONENT 2: INPUT, PROCESS, OUTPUT -->
+<section class="s" id="ipo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Input, process, and output</h2>
+      <p>Every program, from a two-line greeting to a banking app, does the same three things: it takes data in, works with it, and sends a result out. Programmers call this the IPO model.</p>
+    </div>
+
+    <div class="ipo" aria-label="Input, process, output diagram">
+      <div class="ipo-box i" id="b-in"><h3>Input</h3><p class="what">Data goes in</p><div class="val" id="v-in">waiting for a name</div></div>
+      <div class="ipo-arrow" aria-hidden="true">→</div>
+      <div class="ipo-box p" id="b-proc"><h3>Process</h3><p class="what">Data is worked on</p><div class="val" id="v-proc">waiting for input</div></div>
+      <div class="ipo-arrow" aria-hidden="true">→</div>
+      <div class="ipo-box o" id="b-out"><h3>Output</h3><p class="what">The result comes out</p><div class="val" id="v-out">nothing printed yet</div></div>
+    </div>
+
+    <h3 class="sub">Try the main example</h3>
+    <p>Type a name and run the program. Watch the diagram above and the highlighted line of code to see which part of IPO is happening.</p>
+    <div class="demo">
+      <div>
+        <pre class="codeview" id="codeview" aria-label="Python program"><span class="ln" data-l="1"><span class="no">1</span>name = <span class="k">input</span>(<span class="s">"Enter your name: "</span>)</span><span class="ln" data-l="2"><span class="no">2</span><span class="k">print</span>(<span class="s">"Hello,"</span>, name)</span></pre>
+        <div class="mem"><b>Memory</b><div id="mem">name: (not created yet)</div></div>
+      </div>
+      <div>
+        <form class="term" id="termForm">
+          <div class="tl"><label for="nm">Enter your name:</label><input id="nm" type="text" value="Ada" maxlength="40" autocomplete="off"></div>
+          <div class="tout" id="termOut"></div>
+        </form>
+        <div class="btns">
+          <button type="submit" form="termForm" class="btn" id="runBtn">Run program</button>
+          <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+        </div>
+        <p class="status" id="status" aria-live="polite">Type a name, then run the program.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">The three parts explained</h3>
+    <div class="three">
+      <article class="icard in">
+        <h3>1. Input</h3>
+        <p><b>Input is the information entered by a user or received by a program.</b></p>
+        <pre><span class="k">name</span> = <span class="k">input</span>(<span class="s">"Enter your name: "</span>)</pre>
+        <p>The program asks the user to enter their name and stores the information in the variable <code>name</code>.</p>
+        <p class="more">Input can also come from files, sensors, the internet, or a mouse click. In Python, <code>input()</code> always returns text, so numbers must be converted with <code>int()</code> or <code>float()</code>.</p>
+      </article>
+      <article class="icard pr">
+        <h3>2. Process</h3>
+        <p><b>Processing refers to the operations performed by a program using the available data.</b></p>
+        <pre><span class="c"># combine "Hello," with the stored name</span></pre>
+        <p>The program takes the entered name and prepares a personalized greeting.</p>
+        <p class="more">Processing includes calculations, comparisons, decisions, and loops. Here it is small and happens as <code>print()</code> joins the pieces. In the examples below it is much more visible.</p>
+      </article>
+      <article class="icard out">
+        <h3>3. Output</h3>
+        <p><b>Output is the information displayed or returned by a program.</b></p>
+        <pre><span class="k">print</span>(<span class="s">"Hello,"</span>, name)</pre>
+        <p>The program displays a greeting using the name entered by the user.</p>
+        <p class="more">Output can be text on screen, a file, a sound, or a value passed to another program. <code>print()</code> puts one space between the items you give it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="ipo-examples">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>IPO in everyday programs</h2>
+      <p>The same three parts appear in every useful program. Choose an example, change the sample data, and watch the data move from input to process to output. The output shown is what the Python code would print.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="IPO examples" id="exTabs"></div>
+    <div class="expanel" id="exPanel" role="tabpanel"></div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Component 1 of this site covers the program development life cycle.</div>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 and 2 cover the program development life cycle and the input, process, output model.</div>
 </footer>
 
 <script>
@@ -462,6 +609,165 @@ print(<span class="s">"Highest:"</span>, max(scores))</pre>
     panel.querySelector(".out span").textContent=s.o;
   }
   pick(0);
+})();
+/* ===== Component 2 ===== */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Main demo: name / Hello ---------- */
+  var nm=$("nm"),form=$("termForm"),out=$("termOut"),status=$("status"),mem=$("mem"),run=$("runBtn"),
+      vin=$("v-in"),vproc=$("v-proc"),vout=$("v-out"),
+      lines=document.querySelectorAll("#codeview .ln"),
+      boxes={i:$("b-in"),p:$("b-proc"),o:$("b-out")},timers=[];
+  function lit(l,b){
+    lines.forEach(function(x){x.classList.toggle("on",x.getAttribute("data-l")===String(l))});
+    for(var k in boxes)boxes[k].classList.toggle("on",k===b);
+  }
+  function clear(){
+    timers.forEach(clearTimeout);timers=[];lit(0,"");
+    out.textContent="";mem.textContent="name: (not created yet)";
+    vin.textContent="waiting for a name";vproc.textContent="waiting for input";vout.textContent="nothing printed yet";
+    status.textContent="Type a name, then run the program.";run.disabled=false;
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();clear();run.disabled=true;
+    var name=nm.value,d=reduce?0:1000;
+    lit(1,"i");
+    mem.textContent='name = "'+name+'"';
+    vin.textContent='"'+name+'"\nstored in the variable name';
+    status.textContent="Step 1, Input: input() shows the prompt and waits. What you typed is stored in the variable name.";
+    timers.push(setTimeout(function(){
+      lit(2,"p");
+      vproc.textContent='"Hello," + space + "'+name+'"';
+      status.textContent="Step 2, Process: the program combines the text \u201CHello,\u201D with the value stored in name.";
+    },d));
+    timers.push(setTimeout(function(){
+      lit(2,"o");
+      out.textContent="Hello, "+name;
+      vout.textContent="Hello, "+name;
+      status.textContent="Step 3, Output: print() displays the greeting with one space between the two items."+(name===""?" The name is empty, so the greeting ends right after the space.":"");
+      run.disabled=false;
+    },d*2));
+  });
+  $("resetBtn").addEventListener("click",function(){nm.value="";clear();nm.focus()});
+
+  /* ---------- Helpers that match Python's printing ---------- */
+  function pf(x){return Number.isInteger(x)?x.toFixed(1):String(x)}
+  function rnd(x,d){ /* round half to even, like Python's round() and format() */
+    var m=Math.pow(10,d),y=x*m,f=Math.floor(y),r;
+    if(Math.abs(y-f)===0.5)r=(f%2===0)?f:f+1;else r=Math.round(y);
+    return r/m;
+  }
+  function fmt2(x){return rnd(x,2).toFixed(2)}
+  function num(s){return s.trim()===""||isNaN(Number(s))?null:Number(s)}
+  function fe(s){return "ValueError: could not convert string to float: '"+s+"'"}
+  function ie(s){return "ValueError: invalid literal for int() with base 10: '"+s+"'"}
+  function ps(r){return typeof r==="number"?pf(r):r}
+
+  /* ---------- Real-world examples ---------- */
+  var EX=[
+  {name:"Calculator",
+   desc:"A calculator takes two numbers and an operator, applies the operation, and shows the answer.",
+   fields:[{l:"First number",p:"First number: ",v:"12"},{l:"Operator",p:"Operator (+, -, *, /): ",v:"*",o:["+","-","*","/"]},{l:"Second number",p:"Second number: ",v:"4"}],
+   code:['a = float(input("First number: "))','op = input("Operator (+, -, *, /): ")','b = float(input("Second number: "))','','if op == "+":','    result = a + b','elif op == "-":','    result = a - b','elif op == "*":','    result = a * b','elif b != 0:','    result = a / b','else:','    result = "undefined (divide by zero)"','','print("Result:", result)'].join("\n"),
+   run:function(v){
+     var a=num(v[0]);if(a===null)return{stop:fe(v[0]),at:0,inp:[]};
+     var b=num(v[2]);if(b===null)return{stop:fe(v[2]),at:2,inp:["a = "+pf(a),'op = "'+v[1]+'"']};
+     var op=v[1],r;
+     if(op==="+")r=a+b;else if(op==="-")r=a-b;else if(op==="*")r=a*b;else r=b!==0?a/b:"undefined (divide by zero)";
+     return{inp:["a = "+pf(a),'op = "'+op+'"',"b = "+pf(b)],
+            proc:["Choose the operation for \""+op+"\"","result = "+pf(a)+" "+op+" "+pf(b)+"\n= "+ps(r)],
+            out:["Result: "+ps(r)]};
+   }},
+  {name:"Student grade calculator",
+   desc:"A grade calculator takes a student\u2019s scores, applies the course weights (30% homework, 30% midterm, 40% final), and decides a letter grade.",
+   fields:[{l:"Homework average",p:"Homework average: ",v:"88"},{l:"Midterm score",p:"Midterm score: ",v:"82"},{l:"Final exam score",p:"Final exam score: ",v:"90"}],
+   code:['hw = float(input("Homework average: "))','mid = float(input("Midterm score: "))','final = float(input("Final exam score: "))','','total = hw * 0.30 + mid * 0.30 + final * 0.40','','if total >= 90:','    letter = "A"','elif total >= 80:','    letter = "B"','elif total >= 70:','    letter = "C"','elif total >= 60:','    letter = "D"','else:','    letter = "F"','','print("Final grade:", round(total, 1), letter)'].join("\n"),
+   run:function(v){
+     var n=[],k,x,names=["hw","mid","final"];
+     for(k=0;k<3;k++){x=num(v[k]);if(x===null)return{stop:fe(v[k]),at:k,inp:n.map(function(q,j){return names[j]+" = "+pf(q)})};n.push(x)}
+     var t=n[0]*0.30+n[1]*0.30+n[2]*0.40,L=t>=90?"A":t>=80?"B":t>=70?"C":t>=60?"D":"F";
+     return{inp:n.map(function(q,j){return names[j]+" = "+pf(q)}),
+            proc:["total = "+pf(n[0])+" \u00D7 0.30 + "+pf(n[1])+" \u00D7 0.30 + "+pf(n[2])+" \u00D7 0.40\n= "+pf(t),"Compare total with 90, 80, 70, 60\nletter = "+L],
+            out:["Final grade: "+pf(rnd(t,1))+" "+L]};
+   }},
+  {name:"Shopping total calculator",
+   desc:"A shopping calculator takes a price, a quantity, and a tax rate, then works out the subtotal, the tax, and the final total.",
+   fields:[{l:"Price per item ($)",p:"Price per item: $",v:"19.99"},{l:"Quantity",p:"Quantity: ",v:"3",s:"1"},{l:"Sales tax (%)",p:"Sales tax (%): ",v:"8.875"}],
+   code:['price = float(input("Price per item: $"))','qty = int(input("Quantity: "))','tax_rate = float(input("Sales tax (%): "))','','subtotal = price * qty','tax = subtotal * tax_rate / 100','total = subtotal + tax','','print(f"Subtotal: ${subtotal:.2f}")','print(f"Tax: ${tax:.2f}")','print(f"Total: ${total:.2f}")'].join("\n"),
+   run:function(v){
+     var p=num(v[0]);if(p===null)return{stop:fe(v[0]),at:0,inp:[]};
+     if(!/^\s*[+-]?\d+\s*$/.test(v[1]))return{stop:ie(v[1]),at:1,inp:["price = "+pf(p)]};
+     var q=parseInt(v[1],10),r=num(v[2]);if(r===null)return{stop:fe(v[2]),at:2,inp:["price = "+pf(p),"qty = "+q]};
+     var s=p*q,tx=s*r/100,tot=s+tx;
+     return{inp:["price = "+pf(p),"qty = "+q,"tax_rate = "+pf(r)],
+            proc:["subtotal = "+pf(p)+" \u00D7 "+q+" = "+pf(s),"tax = "+pf(s)+" \u00D7 "+pf(r)+" \u00F7 100 = "+pf(tx),"total = subtotal + tax = "+pf(tot)],
+            out:["Subtotal: $"+fmt2(s),"Tax: $"+fmt2(tx),"Total: $"+fmt2(tot)]};
+   }},
+  {name:"Temperature converter",
+   desc:"A converter takes a temperature in Celsius, applies a formula, and shows the same temperature in Fahrenheit.",
+   fields:[{l:"Temperature (\u00B0C)",p:"Temperature in Celsius: ",v:"25"}],
+   code:['celsius = float(input("Temperature in Celsius: "))','fahrenheit = celsius * 9 / 5 + 32','print(celsius, "\u00B0C is", fahrenheit, "\u00B0F")'].join("\n"),
+   run:function(v){
+     var c=num(v[0]);if(c===null)return{stop:fe(v[0]),at:0,inp:[]};
+     var f=c*9/5+32;
+     return{inp:["celsius = "+pf(c)],
+            proc:["fahrenheit = "+pf(c)+" \u00D7 9 \u00F7 5 + 32\n= "+pf(f)],
+            out:[pf(c)+" \u00B0C is "+pf(f)+" \u00B0F"]};
+   }}
+  ];
+
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function hl(s){
+    return esc(s).replace(/("[^"\n]*")|(#.*)|\b(if|elif|else|input|print|float|int|round)\b/g,function(m,a,b,c){
+      return a?'<span class="s">'+a+'</span>':b?'<span class="c">'+b+'</span>':'<span class="k">'+c+'</span>'});
+  }
+  function box(c,t,w,id){return '<div class="ipo-box '+c+'"><h3>'+t+'</h3><p class="what">'+w+'</p><div class="val" id="'+id+'"></div></div>'}
+
+  var tabs=$("exTabs"),panel=$("exPanel"),tbtn=[],cur=0;
+  EX.forEach(function(e,i){
+    var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=e.name;
+    b.addEventListener("click",function(){render(i)});tabs.appendChild(b);tbtn.push(b);
+  });
+  function render(i){
+    cur=i;var e=EX[i];
+    tbtn.forEach(function(b,k){b.setAttribute("aria-selected",k===i)});
+    var h='<p class="exdesc">'+e.desc+'</p><div class="exgrid"><div><h3>Enter sample data</h3><div class="fields">';
+    e.fields.forEach(function(f,k){
+      h+='<label class="fld"><span>'+f.l+'</span>';
+      if(f.o)h+='<select data-k="'+k+'">'+f.o.map(function(o){return '<option'+(o===f.v?' selected':'')+'>'+o+'</option>'}).join("")+'</select>';
+      else h+='<input data-k="'+k+'" type="number" step="'+(f.s||"any")+'" value="'+f.v+'">';
+      h+='</label>';
+    });
+    h+='</div><h3>Python code</h3><pre>'+hl(e.code)+'</pre></div><div><h3>Input, process, output</h3><div class="ipo v">'+
+      box("i","Input","Data goes in","x-i")+'<div class="ipo-arrow" aria-hidden="true">\u2192</div>'+
+      box("p","Process","Data is worked on","x-p")+'<div class="ipo-arrow" aria-hidden="true">\u2192</div>'+
+      box("o","Output","The result comes out","x-o")+
+      '</div><h3>Program output</h3><pre class="term tr" id="x-t" aria-live="polite"></pre></div></div>';
+    panel.innerHTML=h;
+    panel.querySelectorAll("[data-k]").forEach(function(el){el.addEventListener("input",update)});
+    update();
+  }
+  function update(){
+    var e=EX[cur],v=[];
+    panel.querySelectorAll("[data-k]").forEach(function(el){v[+el.getAttribute("data-k")]=el.value});
+    var r=e.run(v),last=r.stop?r.at:e.fields.length-1,t="",k;
+    for(k=0;k<=last;k++)t+=esc(e.fields[k].p)+'<span class="u">'+esc(v[k])+'</span>\n';
+    if(r.stop){
+      t+='<span class="e">'+esc(r.stop)+'</span>';
+      $("x-i").textContent=r.inp.length?r.inp.join("\n"):"nothing stored yet";
+      $("x-p").textContent="Stopped: the text could not be converted";
+      $("x-o").textContent="No result. The program ended with an error.";
+    }else{
+      t+=r.out.map(esc).join("\n");
+      $("x-i").textContent=r.inp.join("\n");
+      $("x-p").textContent=r.proc.join("\n");
+      $("x-o").textContent=r.out.join("\n");
+    }
+    $("x-t").innerHTML=t;
+  }
+  render(0);
 })();
 </script>
 </body>
