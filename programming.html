@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Development &amp; Python Learning Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7; --grid:#dce4ee; --paper:#fbfcfe; --ink:#13203a; --muted:#4d5b75;
+  --blue:#2450d8; --blue-soft:#dfe7fc; --amber:#f0a500; --green:#1e8e5a; --red:#c8402f;
+  --line:#c3cfe0;
+  --head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700}
+h3{font-size:1.45rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+code{font-family:var(--mono);font-size:.92em;background:var(--blue-soft);padding:.1em .35em;border-radius:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,252,254,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+.brand{font:700 1.05rem var(--head);color:var(--ink);text-decoration:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a.l{display:block;padding:6px 12px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav a.l:hover{background:var(--blue-soft);color:var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.25rem;color:var(--muted);margin-top:20px}
+.hero .cta{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none}
+.hero .cta:hover{background:var(--blue)}
+.trace{background:var(--ink);color:#e8eefc;border-radius:12px;padding:22px 24px;font:400 .95rem/1.7 var(--mono);box-shadow:8px 8px 0 var(--amber)}
+.trace .c{color:#8fa3cf}.trace .k{color:#ffcf5c}.trace .o{color:#7fe0ac}
+.trace .tag{display:block;font:600 .8rem var(--body);color:#8fa3cf;margin-bottom:10px}
+
+/* sections */
+section.s{padding:64px 0}
+section.s.alt{background:rgba(251,252,254,.9);border-block:1px solid var(--line)}
+.sec-head{margin-bottom:36px}
+.sec-head p{color:var(--muted);margin:14px 0 0;font-size:1.1rem}
+
+/* basics */
+.defs{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
+.def{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:28px 30px;border-bottom:1px solid var(--line)}
+.def:last-child{border-bottom:0}
+.def h3{font-size:1.3rem}
+.def p:last-child{margin-bottom:0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.levels div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.95rem;background:#fff}
+.levels b{display:block;font-family:var(--head);margin-bottom:2px}
+.levels code{display:block;background:none;padding:0;margin-top:6px;color:var(--muted);font-size:.82rem;word-break:break-all}
+
+/* lifecycle */
+.life{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.diagram{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px}
+.diagram svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node circle{fill:#fff;stroke:var(--ink);stroke-width:3;transition:fill .15s}
+.node text.n{font:700 24px var(--head);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node text.lb{font:600 19px var(--body);fill:var(--ink)}
+.node:hover circle{fill:var(--blue-soft)}
+.node.on circle{fill:var(--blue);stroke:var(--blue)}
+.node.on text.n{fill:#fff}
+.node:focus-visible{outline:none}
+.node:focus-visible circle{stroke:var(--amber);stroke-width:6}
+.arc{fill:none;stroke:var(--muted);stroke-width:2.5}
+.back{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:7 6}
+.cap{font:500 17px var(--body);fill:var(--red)}
+.mid{font:700 22px var(--head);fill:var(--ink);text-anchor:middle}
+.mid2{font:400 17px var(--body);fill:var(--muted);text-anchor:middle}
+.picker{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.picker button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-weight:500}
+.picker button:hover{background:var(--blue-soft)}
+.picker button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.picker .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 .85rem var(--head)}
+.picker button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.picker button[aria-pressed="true"] .num{background:#fff;color:var(--blue)}
+.panel{background:var(--ink);color:#eef2ff;border-radius:12px;padding:22px 24px}
+.panel h3{color:#fff;margin-bottom:8px}
+.panel p{margin:0 0 12px;color:#d3dcf3}
+.panel .out{border-top:1px solid #34456b;padding-top:12px;font-size:.95rem}
+.panel .out b{color:var(--amber)}
+.panel a{color:#ffcf5c;font-weight:600}
+.loopnote{margin-top:14px;font-size:.95rem;color:var(--muted)}
+
+/* stages */
+.stage{display:grid;grid-template-columns:72px 1fr;gap:24px;padding:40px 0;border-top:2px solid var(--ink)}
+.stage:first-of-type{border-top:0;padding-top:0}
+.bignum{font:800 3.6rem/1 var(--head);color:var(--blue)}
+.stage h3{font-size:1.9rem;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.box{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;padding:14px 18px}
+.box h4{margin:0 0 6px;font:700 1.05rem var(--head)}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:3px 0}
+.box.out{border-left-color:var(--green)}
+.example{background:#fff8e6;border:1px solid #f3d98a;border-radius:8px;padding:14px 18px;margin-top:18px}
+.example b{font-family:var(--head)}
+.example p:last-child{margin:0}
+pre{background:var(--ink);color:#e8eefc;border-radius:10px;padding:16px 20px;overflow-x:auto;font:400 .92rem/1.65 var(--mono);margin:14px 0}
+pre .c{color:#8fa3cf}pre .k{color:#ffcf5c}pre .s{color:#7fe0ac}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px}
+.flow svg{display:block;width:100%;height:auto}
+.flow text{font:500 14px var(--body);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.flow .sh{fill:#fff;stroke:var(--ink);stroke-width:2}
+.flow .ar{stroke:var(--ink);stroke-width:2;fill:none}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);font-size:.97rem;margin:14px 0}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--head);background:var(--blue-soft)}
+td code{background:none;padding:0}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;padding:0;list-style:none}
+.legend li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.95rem}
+.pass{color:var(--green);font-weight:600}
+
+footer{padding:40px 0 56px;color:var(--muted);font-size:.95rem}
+footer .wrap{border-top:1px solid var(--line);padding-top:24px}
+
+@media (max-width:860px){
+  .hero .wrap,.life,.split{grid-template-columns:1fr}
+  .def{grid-template-columns:1fr;gap:8px}
+  .levels{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr;gap:6px}
+  .bignum{font-size:2.6rem}
+  .node text.lb{display:none}
+  .hero{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Program Development Lab</a>
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a class="l" href="#basics">The basics</a></li>
+        <li><a class="l" href="#lifecycle">Life cycle</a></li>
+        <li><a class="l" href="#stages">The 7 stages</a></li>
+        <li><a class="l" href="index.html">Home</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Every program starts as a problem, not as code.</h1>
+      <p class="lead">Learn the seven stages programmers follow to turn an idea into software that works, with one small Python example carried through every stage.</p>
+      <a class="cta" href="#lifecycle">See the life cycle</a>
+    </div>
+    <div class="trace" aria-label="Example: a problem becoming a program">
+      <span class="tag">Idea to result</span>
+      <span class="c"># Problem: a teacher wants the class average</span><br>
+      <span class="k">scores</span> = [88, 92, 75, 64, 99]<br>
+      <span class="k">print</span>(sum(scores) / len(scores))<br>
+      <span class="o">83.6</span>
+    </div>
+  </div>
+</div>
+
+<!-- BASICS -->
+<section class="s alt" id="basics">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The basics</h2>
+      <p>Four questions to answer before looking at the process itself.</p>
+    </div>
+    <div class="defs">
+      <div class="def">
+        <h3>What is program development?</h3>
+        <div>
+          <p>Program development is the organized process of creating software that solves a specific problem. It covers everything from understanding what the user needs, through planning and writing the code, to checking that it works and keeping it working over time.</p>
+          <p>Writing code is only one step. Skipping the planning around it is the most common reason beginners get stuck.</p>
+        </div>
+      </div>
+      <div class="def">
+        <h3>What is a computer program?</h3>
+        <div>
+          <p>A computer program is a set of instructions that tells a computer exactly what to do, in what order. The computer follows the instructions literally, so they must be precise and complete.</p>
+          <p>Most programs take <b>input</b> (data from the user or a file), <b>process</b> it, and produce <b>output</b> (a result on screen, a saved file, a sound).</p>
+        </div>
+      </div>
+      <div class="def">
+        <h3>What is a programming language?</h3>
+        <div>
+          <p>A programming language is a formal vocabulary and set of rules for writing instructions that a computer can run. Computers only understand machine code (ones and zeros), so languages let people write something readable that gets translated for the machine.</p>
+          <div class="levels">
+            <div><b>Machine code</b>Raw binary the CPU runs directly<code>10110000 01100001</code></div>
+            <div><b>Assembly</b>Short codes for CPU operations<code>MOV AL, 61h</code></div>
+            <div><b>High-level (Python)</b>Close to everyday English<code>print("Hello")</code></div>
+          </div>
+          <p style="margin-top:14px">This site uses <b>Python</b> because its syntax is short and readable, which keeps attention on the problem-solving, not the punctuation.</p>
+        </div>
+      </div>
+      <div class="def">
+        <h3>Why is programming important?</h3>
+        <div>
+          <p>Software runs banking, healthcare, transportation, communication, entertainment, and scientific research. Programming lets one person automate work that would take thousands of hours by hand.</p>
+          <p>It also teaches a way of thinking: break a big problem into small steps, test your assumptions, and fix mistakes methodically. Those skills help well beyond computer science.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFECYCLE -->
+<section class="s" id="lifecycle">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The program development life cycle</h2>
+      <p>Developing a program takes seven major steps. They run in order, but real projects loop: testing sends you back to the code, and maintenance sends you back to the start. Select a stage to see what it produces.</p>
+    </div>
+    <div class="life">
+      <div class="diagram">
+        <svg id="cycle" viewBox="0 0 800 660" role="group" aria-label="Circular diagram of the seven stages of program development"></svg>
+      </div>
+      <div>
+        <ol class="picker" id="picker"></ol>
+        <div class="panel" id="panel" aria-live="polite"></div>
+        <p class="loopnote">Dashed red arrow: bugs found in testing send you back to coding. The arc from stage 7 back to stage 1 shows that maintenance leads to new problems and a new cycle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGES -->
+<section class="s alt" id="stages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The seven stages in detail</h2>
+      <p>Follow one problem all the way through: <b>a teacher needs the class average and highest score from a list of test scores.</b></p>
+    </div>
+
+    <article class="stage" id="stage-1">
+      <div class="bignum">1</div>
+      <div>
+        <h3>Problem identification</h3>
+        <p>Before anything else, state clearly what problem needs solving, who has it, and what a successful solution looks like. A vague problem produces a vague program.</p>
+        <div class="kv">
+          <div class="box"><h4>Ask</h4><ul><li>What is the problem?</li><li>Who will use the solution?</li><li>How will we know it works?</li></ul></div>
+          <div class="box out"><h4>Produces</h4><ul><li>A written problem statement</li><li>Success criteria</li></ul></div>
+        </div>
+        <div class="example"><p><b>Example:</b> A teacher averages test scores by hand and makes mistakes. The program must report the class average and highest score for any list of scores.</p></div>
+      </div>
+    </article>
+
+    <article class="stage" id="stage-2">
+      <div class="bignum">2</div>
+      <div>
+        <h3>Problem analysis</h3>
+        <p>Break the problem apart. Decide what data goes in, what processing must happen, what must come out, and what limits or special cases exist. This is also where you gather requirements from the people who will use the program.</p>
+        <div class="kv">
+          <div class="box"><h4>Input</h4><ul><li>A list of scores from 0 to 100</li></ul></div>
+          <div class="box"><h4>Process</h4><ul><li>Add all scores</li><li>Divide by how many there are</li><li>Find the largest</li></ul></div>
+          <div class="box out"><h4>Output</h4><ul><li>Average</li><li>Highest score</li></ul></div>
+        </div>
+        <div class="example"><p><b>Constraint spotted:</b> what if the list is empty? Dividing by zero would crash the program, so the design must handle it.</p></div>
+      </div>
+    </article>
+
+    <article class="stage" id="stage-3">
+      <div class="bignum">3</div>
+      <div>
+        <h3>Algorithm design</h3>
+        <p>An algorithm is a step-by-step procedure that solves the problem. You write it in plain language or <b>pseudocode</b>, independent of any programming language, so you can check the logic before worrying about syntax. A good algorithm is clear, ordered, finite, and handles every case.</p>
+<pre><span class="k">START</span>
+  <span class="k">READ</span> list of scores
+  <span class="k">IF</span> list is empty <span class="k">THEN</span>
+      average = 0
+  <span class="k">ELSE</span>
+      average = sum of scores / number of scores
+  <span class="k">END IF</span>
+  highest = largest score in list
+  <span class="k">DISPLAY</span> average and highest
+<span class="k">END</span></pre>
+        <div class="kv"><div class="box out"><h4>Produces</h4><ul><li>Pseudocode or a numbered list of steps</li></ul></div></div>
+      </div>
+    </article>
+
+    <article class="stage" id="stage-4">
+      <div class="bignum">4</div>
+      <div>
+        <h3>Flowchart development</h3>
+        <p>A flowchart draws the algorithm as a diagram, which makes the flow of decisions easy to see and discuss. Standard shapes each have a meaning.</p>
+        <div class="split">
+          <div class="flow">
+            <svg viewBox="0 0 380 480" role="img" aria-label="Flowchart: start, read scores, decision if list is empty, yes average equals zero, no average equals sum divided by count, show results, end">
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#13203a"/></marker></defs>
+              <ellipse class="sh" cx="130" cy="30" rx="62" ry="20"/><text x="130" y="30">Start</text>
+              <line class="ar" x1="130" y1="50" x2="130" y2="78" marker-end="url(#ah)"/>
+              <polygon class="sh" points="62,120 84,80 200,80 178,120"/><text x="131" y="100">Read scores</text>
+              <line class="ar" x1="130" y1="120" x2="130" y2="148" marker-end="url(#ah)"/>
+              <polygon class="sh" points="130,150 210,200 130,250 50,200"/><text x="130" y="200">List empty?</text>
+              <line class="ar" x1="130" y1="250" x2="130" y2="288" marker-end="url(#ah)"/><text x="148" y="270">No</text>
+              <rect class="sh" x="40" y="290" width="180" height="40"/><text x="130" y="310">average = sum / count</text>
+              <line class="ar" x1="210" y1="200" x2="248" y2="200" marker-end="url(#ah)"/><text x="229" y="187">Yes</text>
+              <rect class="sh" x="250" y="180" width="110" height="40"/><text x="305" y="200">average = 0</text>
+              <polyline class="ar" points="305,220 305,380 222,380" marker-end="url(#ah)"/>
+              <line class="ar" x1="130" y1="330" x2="130" y2="358" marker-end="url(#ah)"/>
+              <rect class="sh" x="40" y="360" width="180" height="40"/><text x="130" y="380">Show average, highest</text>
+              <line class="ar" x1="130" y1="400" x2="130" y2="428" marker-end="url(#ah)"/>
+              <ellipse class="sh" cx="130" cy="450" rx="62" ry="20"/><text x="130" y="450">End</text>
+            </svg>
+          </div>
+          <div>
+            <ul class="legend">
+              <li><b>Oval:</b> start or end</li>
+              <li><b>Parallelogram:</b> input or output</li>
+              <li><b>Rectangle:</b> a process or calculation</li>
+              <li><b>Diamond:</b> a yes/no decision</li>
+              <li><b>Arrow:</b> direction of flow</li>
+            </ul>
+            <div class="kv"><div class="box out"><h4>Produces</h4><ul><li>A flowchart that matches the algorithm</li></ul></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="stage" id="stage-5">
+      <div class="bignum">5</div>
+      <div>
+        <h3>Coding and implementation</h3>
+        <p>Now translate the algorithm into a programming language. Each pseudocode step becomes one or more Python statements. Write small pieces, run them often, and keep names meaningful.</p>
+<pre><span class="k">def</span> class_average(scores):
+    <span class="s">"""Return the average of a list of test scores."""</span>
+    <span class="k">if</span> len(scores) == 0:
+        <span class="k">return</span> 0
+    <span class="k">return</span> sum(scores) / len(scores)
+
+scores = [88, 92, 75, 64, 99]
+print(<span class="s">"Average:"</span>, class_average(scores))
+print(<span class="s">"Highest:"</span>, max(scores))</pre>
+        <p>Output: <code>Average: 83.6</code> and <code>Highest: 99</code>.</p>
+        <div class="kv"><div class="box out"><h4>Produces</h4><ul><li>Working source code</li></ul></div></div>
+      </div>
+    </article>
+
+    <article class="stage" id="stage-6">
+      <div class="bignum">6</div>
+      <div>
+        <h3>Testing and debugging</h3>
+        <p>Testing means running the program with chosen inputs and comparing the actual result with the expected one. Include normal cases and edge cases. <b>Debugging</b> is finding why a test failed and fixing it, then testing again.</p>
+        <table>
+          <thead><tr><th>Test input</th><th>Expected</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>[88, 92, 75, 64, 99]</code></td><td>83.6</td><td class="pass">Pass</td></tr>
+            <tr><td><code>[100]</code></td><td>100.0</td><td class="pass">Pass</td></tr>
+            <tr><td><code>[50, 50]</code></td><td>50.0</td><td class="pass">Pass</td></tr>
+            <tr><td><code>[]</code> (empty)</td><td>0, no crash</td><td class="pass">Pass</td></tr>
+          </tbody>
+        </table>
+        <div class="kv">
+          <div class="box" style="border-left-color:var(--red)"><h4>Syntax errors</h4><p style="margin:0">Broken grammar, such as a missing colon. Python refuses to run the code.</p></div>
+          <div class="box" style="border-left-color:var(--red)"><h4>Runtime errors</h4><p style="margin:0">The code starts but crashes, such as dividing by zero.</p></div>
+          <div class="box" style="border-left-color:var(--red)"><h4>Logic errors</h4><p style="margin:0">The code runs but gives wrong answers, such as dividing by the wrong number.</p></div>
+        </div>
+        <p>Typical debugging routine: reproduce the problem, locate the faulty line (read the error message, add <code>print()</code> checks), fix it, then rerun every test.</p>
+      </div>
+    </article>
+
+    <article class="stage" id="stage-7">
+      <div class="bignum">7</div>
+      <div>
+        <h3>Documentation and maintenance</h3>
+        <p><b>Documentation</b> explains the program to other people, and to you in six months. It includes comments in the code, docstrings that describe each function, a README that says how to run it, and a user guide for non-programmers.</p>
+        <p><b>Maintenance</b> continues after release. Software is never really finished.</p>
+        <div class="kv">
+          <div class="box"><h4>Corrective</h4><p style="margin:0">Fix bugs found by users.</p></div>
+          <div class="box"><h4>Adaptive</h4><p style="margin:0">Update for new systems or rules.</p></div>
+          <div class="box"><h4>Perfective</h4><p style="margin:0">Add features or improve speed.</p></div>
+        </div>
+        <div class="example"><p><b>Example:</b> The teacher asks for the lowest score too. That is a new requirement, so the cycle begins again at stage 1.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Component 1 of this site covers the program development life cycle.</div>
+</footer>
+
+<script>
+(function(){
+  var stages=[
+    {t:"Problem identification",s:"Decide exactly what needs solving and what a good result looks like.",o:"A clear problem statement"},
+    {t:"Problem analysis",s:"Work out the inputs, processing, outputs, and limits of the problem.",o:"Requirements: inputs, processes, outputs"},
+    {t:"Algorithm design",s:"Write the step-by-step solution in plain language or pseudocode.",o:"Pseudocode or numbered steps"},
+    {t:"Flowchart development",s:"Draw the algorithm so the flow of decisions is easy to follow.",o:"A flowchart"},
+    {t:"Coding and implementation",s:"Translate the algorithm into a programming language such as Python.",o:"Working source code"},
+    {t:"Testing and debugging",s:"Run the program on normal and edge-case inputs, then fix what fails.",o:"A tested, corrected program"},
+    {t:"Documentation and maintenance",s:"Explain the program for others, then keep it working and improving.",o:"Comments, README, and updates"}
+  ];
+  var lines=[["Problem","identification"],["Problem","analysis"],["Algorithm","design"],["Flowchart","development"],["Coding &","implementation"],["Testing &","debugging"],["Documentation","& maintenance"]];
+  var NS="http://www.w3.org/2000/svg",svg=document.getElementById("cycle"),cx=400,cy=330,R=230,r=36,N=7;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  var d=el("defs",{});
+  d.innerHTML='<marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4d5b75"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8402f"/></marker>';
+  function pt(deg,rad){var a=deg*Math.PI/180;return[cx+rad*Math.cos(a),cy+rad*Math.sin(a)]}
+  function ang(i){return i*360/N-90}
+  var gap=(r+10)/R*180/Math.PI;
+  for(var i=0;i<N;i++){
+    var a=pt(ang(i)+gap,R),b=pt(ang(i+1)-gap,R);
+    el("path",{"class":"arc",d:"M"+a[0]+" "+a[1]+" A"+R+" "+R+" 0 0 1 "+b[0]+" "+b[1],"marker-end":"url(#m1)"});
+  }
+  /* feedback: testing (5) back to coding (4) through the inside */
+  var p5=pt(ang(5),R-r-6),p4=pt(ang(4),R-r-6);
+  el("path",{"class":"back",d:"M"+p5[0]+" "+p5[1]+" Q"+cx+" "+(cy+40)+" "+p4[0]+" "+p4[1],"marker-end":"url(#m2)"});
+  var c1=el("text",{"class":"mid",x:cx,y:cy-14}); c1.textContent="Program";
+  var c2=el("text",{"class":"mid",x:cx,y:cy+12}); c2.textContent="development";
+  var c3=el("text",{"class":"mid2",x:cx,y:cy+38}); c3.textContent="life cycle";
+  var cap=el("text",{"class":"cap",x:cx,y:cy+100,"text-anchor":"middle"}); cap.textContent="bugs found? fix and retest";
+  var nodes=[];
+  stages.forEach(function(s,i){
+    var p=pt(ang(i),R),g=el("g",{"class":"node",tabindex:0,role:"button","aria-label":"Stage "+(i+1)+": "+s.t});
+    el("circle",{cx:p[0],cy:p[1],r:r},g);
+    var n=el("text",{"class":"n",x:p[0],y:p[1]},g);n.textContent=i+1;
+    var lp=pt(ang(i),R+r+14),cos=Math.cos(ang(i)*Math.PI/180);
+    var anchor=Math.abs(cos)<.25?"middle":(cos>0?"start":"end");
+    var lt=el("text",{"class":"lb",x:lp[0],y:lp[1]-(Math.sin(ang(i)*Math.PI/180)>.5?-10:6),"text-anchor":anchor},g);
+    lines[i].forEach(function(w,k){var ts=el("tspan",{x:lp[0],dy:k?22:0},lt);ts.textContent=w});
+    g.addEventListener("click",function(){pick(i)});
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}});
+    nodes.push(g);
+  });
+  var picker=document.getElementById("picker"),panel=document.getElementById("panel"),btns=[];
+  stages.forEach(function(s,i){
+    var li=document.createElement("li"),b=document.createElement("button");
+    b.type="button";b.setAttribute("aria-pressed","false");
+    b.innerHTML='<span class="num">'+(i+1)+'</span><span></span>';
+    b.lastChild.textContent=s.t;
+    b.addEventListener("click",function(){pick(i)});
+    li.appendChild(b);picker.appendChild(li);btns.push(b);
+  });
+  function pick(i){
+    nodes.forEach(function(n,k){n.classList.toggle("on",k===i)});
+    btns.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});
+    var s=stages[i];
+    panel.innerHTML='<h3></h3><p></p><p class="out"><b>Produces:</b> <span></span></p><a href="#stage-'+(i+1)+'">Read stage '+(i+1)+' in detail</a>';
+    panel.querySelector("h3").textContent=(i+1)+". "+s.t;
+    panel.querySelector("p").textContent=s.s;
+    panel.querySelector(".out span").textContent=s.o;
+  }
+  pick(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7; --grid:#dce4ee; --paper:#fbfcfe; --ink:#13203a; --muted:#4d5b75;
+  --blue:#2450d8; --blue-soft:#dfe7fc; --amber:#f0a500; --line:#c3cfe0;
+  --head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.0625rem/1.65 var(--body);color:var(--ink);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;min-height:100vh}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header{padding:80px 0 40px}
+h1{font:800 clamp(2.4rem,6vw,4rem)/1.05 var(--head);letter-spacing:-.02em;margin:0}
+header p{color:var(--muted);font-size:1.2rem;max-width:56ch;margin:18px 0 0}
+h2{font:700 1.5rem var(--head);margin:0 0 16px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.item a{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;padding:20px 24px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;color:inherit;text-decoration:none;transition:background .15s,border-color .15s}
+.item a:hover{background:var(--blue-soft);border-left-color:var(--amber)}
+.num{grid-row:span 2;font:800 2.2rem var(--head);color:var(--blue)}
+.item strong{font:700 1.25rem var(--head)}
+.item span.d{color:var(--muted);font-size:.98rem}
+footer{padding:48px 0;color:var(--muted);font-size:.95rem}
+@media (max-width:560px){header{padding-top:48px}.num{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Course projects</h1>
+    <p>A collection of websites built for my coursework. Pick a project to open it.</p>
+  </header>
+
+  <main>
+    <h2>Assignments</h2>
+    <ul class="list">
+      <!-- To add a new assignment, copy one <li> block below and change the link, number, and text. -->
+      <li class="item">
+        <a href="programming.html">
+          <span class="num">13</span>
+          <strong>Program Development and Python Learning</strong>
+          <span class="d">The program development life cycle, with Python examples, exercises, and more.</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer>Student project site</footer>
+</div>
+</body>
+</html>
