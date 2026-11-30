@@ -215,6 +215,42 @@ pre .c{color:#8fa3cf}
   .demo,.three,.exgrid{grid-template-columns:1fr}
   .fld{grid-template-columns:1fr;gap:4px}
 }
+
+/* ===== Component 3: Code editor ===== */
+[hidden]{display:none!important}
+.howto{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:10px;padding:20px 24px;margin-bottom:28px}
+.howto h3{margin-bottom:10px}
+.howto ol{margin:0 0 12px;padding-left:1.3em}
+.howto li{margin:4px 0;max-width:80ch}
+.howto .note{margin:0;color:var(--muted);font-size:.97rem;max-width:80ch}
+.exbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.exbar button{font:600 .97rem var(--body);background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.exbar button:hover{background:var(--blue-soft)}
+.exbar button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.edgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.edhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;flex-wrap:wrap}
+.edhead h3{font-size:1.2rem;margin:0}
+.edgrid>div>.edhead:not(:first-child){margin-top:20px}
+.pill{font:500 .85rem var(--body);padding:3px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.pill.loading{background:#fff1cc;border-color:#f3d98a;color:#6b4b00}
+.pill.ready{background:#d9f2e5;border-color:#9fd6b8;color:#14653f}
+.pill.error{background:#fde3df;border-color:#f0b0a6;color:#8f2a1c}
+.editor{display:flex;background:#0d1a33;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.editor:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.gut{margin:0;padding:14px 10px 14px 12px;background:#0a1429;color:#6f84b3;text-align:right;font:400 .95rem/1.6 var(--mono);overflow:hidden;user-select:none;border-radius:0}
+.editor textarea{flex:1;min-width:0;height:340px;resize:vertical;background:transparent;color:#e8eefc;border:0;outline:0;padding:14px;font:400 .95rem/1.6 var(--mono);white-space:pre;overflow:auto;tab-size:4}
+.btn.stop{background:var(--red);border-color:var(--red)}
+.btn.stop:hover{background:#9f2d1f;border-color:#9f2d1f}
+.hint{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.inbox{width:100%;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:10px 12px;font:400 .95rem/1.6 var(--mono);resize:vertical}
+.inbox:focus{border-color:var(--blue);outline:0}
+.console{background:#0d1a33;color:#e8eefc;border-radius:10px;padding:14px 16px;margin:0;min-height:220px;max-height:380px;overflow:auto;font:400 .92rem/1.6 var(--mono);white-space:pre-wrap;word-break:break-word}
+.console .err{color:#ff9d8f}
+.console .done{display:block;margin-top:10px;color:#8fa3cf;font-size:.85rem}
+.console .idle{color:#8fa3cf}
+button.link{all:unset;color:var(--blue);cursor:pointer;font-size:.92rem;font-weight:500;text-decoration:underline}
+button.link:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (max-width:860px){.edgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -227,7 +263,8 @@ pre .c{color:#8fa3cf}
         <li><a class="l" href="#basics">The basics</a></li>
         <li><a class="l" href="#lifecycle">Life cycle</a></li>
         <li><a class="l" href="#stages">The 7 stages</a></li>
-        <li><a class="l" href="#ipo">Input, process, output</a></li>
+        <li><a class="l" href="#ipo">IPO model</a></li>
+        <li><a class="l" href="#editor">Code editor</a></li>
         <li><a class="l" href="index.html">Home</a></li>
       </ul>
     </nav>
@@ -541,12 +578,118 @@ print(<span class="s">"Highest:"</span>, max(scores))</pre>
     <div class="expanel" id="exPanel" role="tabpanel"></div>
   </div>
 </section>
+<!-- COMPONENT 3: INTERACTIVE PYTHON EDITOR -->
+<section class="s" id="editor">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Interactive Python code editor</h2>
+      <p>Write real Python, run it, and see the output. The editor runs genuine Python 3 inside your browser using Pyodide. It is not a simulation, and your code never leaves your computer.</p>
+    </div>
+
+    <div class="howto">
+      <h3>How to use the editor</h3>
+      <ol>
+        <li>Pick an example below, or erase it and write your own program.</li>
+        <li>If the program calls <code>input()</code>, type the answers in the <b>Program input</b> box, one per line, in the order the program asks for them.</li>
+        <li>Click <b>Run</b> (or press Ctrl+Enter, Cmd+Enter on Mac). The result appears in the <b>Output</b> box.</li>
+        <li>Change the code and run it again to experiment. Click <b>Reset</b> to bring back the original example.</li>
+      </ol>
+      <p class="note">The first run needs a few seconds to load Python (about 10 MB, then cached by your browser). Use <b>Stop</b> if a program never ends, for example <code>while True:</code>. If you see a red error message, read its last line: it tells you what went wrong.</p>
+    </div>
+
+    <div class="exbar" role="group" aria-label="Example programs" id="edExamples"></div>
+
+    <div class="edgrid">
+      <div>
+        <div class="edhead"><h3 id="edTitle">Code</h3><span class="pill" id="edStatus">Python not loaded yet</span></div>
+        <div class="editor">
+          <pre class="gut" id="edGut" aria-hidden="true">1</pre>
+          <textarea id="edCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python code editor, editable"></textarea>
+        </div>
+        <div class="btns">
+          <button type="button" class="btn" id="edRun">Run</button>
+          <button type="button" class="btn stop" id="edStop" hidden>Stop</button>
+          <button type="button" class="btn ghost" id="edReset">Reset</button>
+        </div>
+        <p class="hint">Tab inserts four spaces. To move focus out of the editor, press Esc and then Tab.</p>
+      </div>
+      <div>
+        <div class="edhead"><h3><label for="edInput">Program input</label></h3></div>
+        <textarea id="edInput" class="inbox" rows="3" spellcheck="false" aria-describedby="inhelp"></textarea>
+        <p class="hint" id="inhelp">One answer per line. Each <code>input()</code> call uses the next line.</p>
+        <div class="edhead"><h3>Output</h3><button type="button" class="link" id="edClear">Clear output</button></div>
+        <pre class="console" id="edOut" aria-live="polite" aria-label="Program output">Click Run to see your program’s output here.</pre>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 and 2 cover the program development life cycle and the input, process, output model.</div>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 3 cover the program development life cycle, the input, process, output model, and an interactive Python editor.</div>
 </footer>
 
+<script type="text/plain" id="py-runner">
+import sys, io, json, builtins, traceback, linecache
+
+class LimitedBuffer(io.StringIO):
+    LIMIT = 200000
+    def write(self, s):
+        if self.tell() + len(s) > self.LIMIT:
+            raise RuntimeError("Output limit reached (200,000 characters). Check for a loop that never ends.")
+        return super().write(s)
+
+def run_program(src, inputs_json):
+    queue = json.loads(inputs_json)
+    buf = LimitedBuffer()
+
+    def fake_input(prompt=""):
+        buf.write(str(prompt))
+        if not queue:
+            raise EOFError("input() needs another answer. Add it to the Program input box (one answer per line).")
+        line = queue.pop(0)
+        buf.write(line + "\n")
+        return line
+
+    saved = (sys.stdout, sys.stderr, builtins.input)
+    sys.stdout = sys.stderr = buf
+    builtins.input = fake_input
+    err = ""
+    try:
+        linecache.cache["<program>"] = (len(src), None, src.splitlines(True), "<program>")
+        code = compile(src, "<program>", "exec")
+        exec(code, {"__name__": "__main__"})
+    except SystemExit:
+        pass
+    except SyntaxError as e:
+        err = "".join(traceback.format_exception_only(type(e), e))
+    except BaseException as e:
+        tb = e.__traceback__.tb_next if e.__traceback__ else None
+        err = "".join(traceback.format_exception(type(e), e, tb))
+    finally:
+        sys.stdout, sys.stderr, builtins.input = saved
+    return json.dumps({"out": buf.getvalue(), "err": err})
+</script>
+<script type="text/plain" id="py-worker">
+importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+var pyodide = null, runner = null;
+async function init() {
+  pyodide = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
+  pyodide.runPython(PY);
+  runner = pyodide.globals.get("run_program");
+  postMessage({ type: "ready" });
+}
+init().catch(function (e) { postMessage({ type: "fail", message: String(e) }); });
+onmessage = function (ev) {
+  var d = ev.data;
+  try {
+    var res = runner(d.code, JSON.stringify(d.inputs));
+    postMessage({ type: "result", id: d.id, result: JSON.parse(res) });
+  } catch (e) {
+    postMessage({ type: "result", id: d.id, result: { out: "", err: String(e) } });
+  }
+};
+</script>
 <script>
 (function(){
   var stages=[
@@ -768,6 +911,153 @@ print(<span class="s">"Highest:"</span>, max(scores))</pre>
     $("x-t").innerHTML=t;
   }
   render(0);
+})();
+
+/* ===== Component 3: Python editor (Pyodide in a Web Worker) ===== */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var code=$("edCode"),gut=$("edGut"),inp=$("edInput"),out=$("edOut"),
+      runBtn=$("edRun"),stopBtn=$("edStop"),resetBtn=$("edReset"),clearBtn=$("edClear"),
+      statusEl=$("edStatus"),titleEl=$("edTitle"),exbar=$("edExamples");
+
+  var EXS=[
+    {name:"Starter: Hello",
+     code:'name = input("Enter your name: ")\nprint("Hello,", name)\n',
+     input:"Ada"},
+    {name:"Add two numbers",
+     code:'# int() turns the typed text into a whole number\na = int(input("First number: "))\nb = int(input("Second number: "))\ntotal = a + b\nprint(a, "+", b, "=", total)\n',
+     input:"7\n5"},
+    {name:"Times table (loop)",
+     code:'n = int(input("Times table for: "))\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)\n',
+     input:"7"},
+    {name:"Even or odd (decision)",
+     code:'number = int(input("Enter a whole number: "))\nif number % 2 == 0:\n    print(number, "is even")\nelse:\n    print(number, "is odd")\n',
+     input:"42"},
+    {name:"Class average",
+     code:'scores = [88, 92, 75, 64, 99]\naverage = sum(scores) / len(scores)\nprint("Average:", average)\nprint("Highest:", max(scores))\n',
+     input:""},
+    {name:"Debug this",
+     code:'# This program has a bug. Run it, read the last line of the error,\n# then fix it. Hint: input() always gives text.\nprice = input("Price: ")\nprint("With tax:", price * 1.08)\n',
+     input:"10"}
+  ];
+  var cur=0,worker=null,ready=false,failed=false,running=false,pending=false,timer=null,t0=0,reqId=0,TIMEOUT=15000;
+
+  function setStatus(kind,text){statusEl.className="pill "+kind;statusEl.textContent=text}
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function note(msg){out.innerHTML='<span class="idle">'+esc(msg)+'</span>'}
+
+  /* gutter */
+  function gutter(){
+    var n=code.value.split("\n").length,s="";
+    for(var i=1;i<=n;i++)s+=i+(i<n?"\n":"");
+    gut.textContent=s;gut.scrollTop=code.scrollTop;
+  }
+  code.addEventListener("input",gutter);
+  code.addEventListener("scroll",function(){gut.scrollTop=code.scrollTop});
+
+  /* examples */
+  var btns=[];
+  EXS.forEach(function(e,i){
+    var b=document.createElement("button");b.type="button";b.textContent=e.name;b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){load(i)});exbar.appendChild(b);btns.push(b);
+  });
+  function load(i){
+    cur=i;var e=EXS[i];
+    btns.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});
+    titleEl.textContent=e.name;
+    code.value=e.code;inp.value=e.input;gutter();
+    if(running)stop(null);
+    note("Click Run to see your program\u2019s output here.");
+  }
+
+  /* worker */
+  function startWorker(){
+    if(worker||failed)return;
+    setStatus("loading","Loading Python\u2026");
+    try{
+      var py=$("py-runner").textContent,wjs=$("py-worker").textContent;
+      var src="var PY="+JSON.stringify(py)+";\n"+wjs;
+      var url=URL.createObjectURL(new Blob([src],{type:"text/javascript"}));
+      worker=new Worker(url);
+    }catch(err){fail("This browser could not start the Python runtime.");return}
+    worker.onmessage=function(ev){
+      var m=ev.data;
+      if(m.type==="ready"){
+        ready=true;setStatus("ready","Python ready");
+        if(pending){pending=false;run()}
+      }else if(m.type==="fail"){
+        fail("Python could not be loaded ("+m.message+"). Check your internet connection and reload the page.");
+      }else if(m.type==="result"&&m.id===reqId){
+        finish(m.result);
+      }
+    };
+    worker.onerror=function(){fail("The Python runtime failed to start. Check your internet connection and reload the page.")};
+  }
+  function fail(msg){
+    failed=true;ready=false;worker=null;running=false;pending=false;
+    setStatus("error","Python unavailable");note(msg);
+    runBtn.disabled=false;stopBtn.hidden=true;
+  }
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(en){
+    if(en[0].isIntersecting){startWorker();io.disconnect()}
+  },{rootMargin:"400px"}):null;
+  if(io)io.observe($("editor"));else startWorker();
+
+  /* run / stop */
+  function inputs(){
+    var v=inp.value.replace(/\r/g,"").replace(/\n$/,"");
+    return v===""?[]:v.split("\n");
+  }
+  function run(){
+    if(running)return;
+    if(failed){note("Python is unavailable. Check your internet connection and reload the page.");return}
+    if(!worker)startWorker();
+    if(!ready){pending=true;note("Python is still loading. Your program will run as soon as it is ready\u2026");return}
+    running=true;runBtn.disabled=true;stopBtn.hidden=false;note("Running\u2026");
+    t0=performance.now();reqId++;
+    worker.postMessage({id:reqId,code:code.value,inputs:inputs()});
+    timer=setTimeout(function(){stop("Stopped: the program ran for more than "+(TIMEOUT/1000)+" seconds. It may contain a loop that never ends.")},TIMEOUT);
+  }
+  function stop(msg){
+    clearTimeout(timer);
+    if(worker){worker.terminate();worker=null}
+    ready=false;running=false;pending=false;
+    runBtn.disabled=false;stopBtn.hidden=true;
+    out.innerHTML=msg===null?"":'<span class="err">'+esc(msg||"Stopped.")+'</span>';
+    if(msg===null)note("Click Run to see your program\u2019s output here.");
+    startWorker();
+  }
+  function finish(r){
+    clearTimeout(timer);running=false;runBtn.disabled=false;stopBtn.hidden=true;
+    var secs=((performance.now()-t0)/1000).toFixed(2);
+    var h=esc(r.out||"");
+    if(r.err)h+='<span class="err">'+(h&&!/\n$/.test(r.out)?"\n":"")+esc(r.err)+'</span>';
+    if(!r.out&&!r.err)h='<span class="idle">(The program finished without printing anything.)</span>';
+    h+='<span class="done">'+(r.err?"Finished with an error":"Finished")+" in "+secs+" s</span>";
+    out.innerHTML=h;
+  }
+  runBtn.addEventListener("click",run);
+  stopBtn.addEventListener("click",function(){stop("Stopped by you.")});
+  resetBtn.addEventListener("click",function(){load(cur)});
+  clearBtn.addEventListener("click",function(){note("Output cleared.")});
+
+  /* editor keys: Ctrl/Cmd+Enter runs, Tab indents, Enter keeps indentation */
+  var tabMoves=false;
+  code.addEventListener("keydown",function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run();return}
+    if(e.key==="Escape"){tabMoves=true;return}
+    if(e.key==="Tab"&&!e.shiftKey){
+      if(tabMoves){tabMoves=false;return}
+      e.preventDefault();code.setRangeText("    ",code.selectionStart,code.selectionEnd,"end");gutter();return;
+    }
+    tabMoves=false;
+    if(e.key==="Enter"&&!e.shiftKey&&!e.altKey){
+      var s=code.selectionStart,before=code.value.slice(0,s),line=before.slice(before.lastIndexOf("\n")+1);
+      var ind=line.match(/^\s*/)[0];if(/:\s*$/.test(line))ind+="    ";
+      e.preventDefault();code.setRangeText("\n"+ind,s,code.selectionEnd,"end");gutter();
+    }
+  });
+  load(0);
 })();
 </script>
 </body>
