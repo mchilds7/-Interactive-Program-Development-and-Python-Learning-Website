@@ -251,6 +251,23 @@ pre .c{color:#8fa3cf}
 button.link{all:unset;color:var(--blue);cursor:pointer;font-size:.92rem;font-weight:500;text-decoration:underline}
 button.link:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media (max-width:860px){.edgrid{grid-template-columns:1fr}}
+
+/* ===== Component 4: Fundamentals ===== */
+h4.mini{font:700 1.25rem var(--head);margin:30px 0 8px}
+.pyex{margin:16px 0 22px}
+.pyex pre{margin:0;border-radius:10px 10px 0 0}
+.pybar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#1c2f55;padding:10px 14px;border-radius:0 0 10px 10px}
+.pybar .btn{padding:6px 14px;font-size:.92rem;background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.pybar .btn:hover{background:#ffd266;border-color:#ffd266}
+.pybar .btn.ghost{background:transparent;color:#fff;border-color:#6f84b3}
+.pybar .btn.ghost:hover{background:#2c4373;border-color:#fff}
+.pybar label{display:flex;align-items:center;gap:8px;color:#d3dcf3;font-size:.9rem;margin-left:auto}
+.pybar input{font:400 .92rem var(--mono);padding:4px 8px;border-radius:5px;border:1px solid #6f84b3;background:#0d1a33;color:#fff;width:150px}
+.pyex .pyout{margin:8px 0 0;background:#0d1a33;color:#e8eefc;border-radius:8px;padding:10px 14px;font:400 .9rem/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.pyex .pyout .err{color:#ff9d8f}
+.pyex .pyout .idle{color:#8fa3cf}
+.pyex .pyout .lbl{display:block;color:#8fa3cf;font:600 .78rem var(--body);margin-bottom:4px}
+@media (max-width:560px){.pybar label{margin-left:0;width:100%}.pybar input{flex:1;width:auto}}
 </style>
 </head>
 <body>
@@ -265,6 +282,7 @@ button.link:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
         <li><a class="l" href="#stages">The 7 stages</a></li>
         <li><a class="l" href="#ipo">IPO model</a></li>
         <li><a class="l" href="#editor">Code editor</a></li>
+        <li><a class="l" href="#fundamentals">Python basics</a></li>
         <li><a class="l" href="index.html">Home</a></li>
       </ul>
     </nav>
@@ -623,10 +641,210 @@ print(<span class="s">"Highest:"</span>, max(scores))</pre>
     </div>
   </div>
 </section>
+<!-- COMPONENT 4: PYTHON FUNDAMENTALS -->
+<section class="s alt" id="fundamentals">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Python programming fundamentals</h2>
+      <p>Six ideas cover most beginner programs. Each topic below has a short explanation and a working example. Click <b>Run example</b> to execute it with real Python, or <b>Open in editor</b> to change it and experiment.</p>
+    </div>
+
+    <article class="stage" id="topic-1">
+      <div class="bignum">1</div>
+      <div>
+        <h3>Variables and data types</h3>
+        <p>A <b>variable</b> is a name that stores a value so the program can use it later. You create one by assigning with <code>=</code>. Every value has a <b>data type</b> that decides what you can do with it. Python works out the type automatically, and <code>type()</code> shows it.</p>
+        <table>
+          <thead><tr><th>Type</th><th>Python name</th><th>Holds</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>Integer</td><td><code>int</code></td><td>Whole numbers</td><td><code>42</code>, <code>-7</code>, <code>0</code></td></tr>
+            <tr><td>Float</td><td><code>float</code></td><td>Numbers with a decimal point</td><td><code>3.14</code>, <code>-0.5</code>, <code>2.0</code></td></tr>
+            <tr><td>String</td><td><code>str</code></td><td>Text, written in quotes</td><td><code>"Hello"</code>, <code>'Python'</code></td></tr>
+            <tr><td>Boolean</td><td><code>bool</code></td><td>True or False (capital first letter)</td><td><code>True</code>, <code>False</code></td></tr>
+          </tbody>
+        </table>
+        <div class="pyex" data-title="Variables and data types"><pre>age = 20
+price = 4.99
+name = "Maya"
+is_student = True
+
+print(name, "is", age, "years old")
+print(type(age), type(price), type(name), type(is_student))</pre></div>
+        <p>You can convert between types. <code>int("5")</code> turns text into a whole number, and <code>str(8)</code> turns a number into text. This matters because <code>"5" + "3"</code> joins text to make <code>"53"</code>, while <code>5 + 3</code> adds to make <code>8</code>.</p>
+        <div class="pyex" data-title="Type conversion"><pre>text = "5"
+number = int(text) + 3
+print(number)
+print(str(number) + " apples")</pre></div>
+        <div class="example"><p><b>Naming tips:</b> use lowercase words joined by underscores (<code>total_price</code>), start with a letter, and choose names that say what the value means.</p></div>
+      </div>
+    </article>
+
+    <article class="stage" id="topic-2">
+      <div class="bignum">2</div>
+      <div>
+        <h3>Operators</h3>
+        <p>Operators are symbols that combine values. Python has three groups you will use constantly.</p>
+
+        <h4 class="mini">Arithmetic operators</h4>
+        <p>These do math. Note that <code>/</code> always gives a float, <code>//</code> drops the decimal part, and <code>%</code> gives the remainder.</p>
+        <table>
+          <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>+</code></td><td>Add</td><td><code>7 + 2</code></td><td>9</td></tr>
+            <tr><td><code>-</code></td><td>Subtract</td><td><code>7 - 2</code></td><td>5</td></tr>
+            <tr><td><code>*</code></td><td>Multiply</td><td><code>7 * 2</code></td><td>14</td></tr>
+            <tr><td><code>/</code></td><td>Divide</td><td><code>7 / 2</code></td><td>3.5</td></tr>
+            <tr><td><code>//</code></td><td>Floor divide</td><td><code>7 // 2</code></td><td>3</td></tr>
+            <tr><td><code>%</code></td><td>Remainder</td><td><code>7 % 2</code></td><td>1</td></tr>
+            <tr><td><code>**</code></td><td>Power</td><td><code>7 ** 2</code></td><td>49</td></tr>
+          </tbody>
+        </table>
+        <div class="pyex" data-title="Arithmetic operators"><pre>a = 17
+b = 5
+print(a + b, a - b, a * b)
+print(a / b)
+print(a // b, a % b)
+print(a ** 2)</pre></div>
+
+        <h4 class="mini">Comparison operators</h4>
+        <p>These compare two values and give back <code>True</code> or <code>False</code>. Remember that <code>=</code> stores a value, while <code>==</code> asks whether two values are equal.</p>
+        <table>
+          <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>==</code></td><td>Equal to</td><td><code>5 == 5</code></td><td>True</td></tr>
+            <tr><td><code>!=</code></td><td>Not equal to</td><td><code>5 != 3</code></td><td>True</td></tr>
+            <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>5 &gt; 3</code></td><td>True</td></tr>
+            <tr><td><code>&lt;</code></td><td>Less than</td><td><code>5 &lt; 3</code></td><td>False</td></tr>
+            <tr><td><code>&gt;=</code></td><td>Greater than or equal</td><td><code>5 &gt;= 5</code></td><td>True</td></tr>
+            <tr><td><code>&lt;=</code></td><td>Less than or equal</td><td><code>5 &lt;= 3</code></td><td>False</td></tr>
+          </tbody>
+        </table>
+        <div class="pyex" data-title="Comparison operators"><pre>score = 75
+print(score == 75)
+print(score != 75)
+print(score &gt; 60, score &lt; 60)
+print(score &gt;= 75, score &lt;= 74)</pre></div>
+
+        <h4 class="mini">Logical operators</h4>
+        <p>These combine True/False values, which lets a program check several conditions at once.</p>
+        <table>
+          <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>and</code></td><td>True only if both sides are True</td><td><code>True and False</code></td><td>False</td></tr>
+            <tr><td><code>or</code></td><td>True if at least one side is True</td><td><code>True or False</code></td><td>True</td></tr>
+            <tr><td><code>not</code></td><td>Reverses the value</td><td><code>not True</code></td><td>False</td></tr>
+          </tbody>
+        </table>
+        <div class="pyex" data-title="Logical operators"><pre>age = 20
+has_id = True
+print(age &gt;= 18 and has_id)
+print(age &lt; 13 or age &gt; 65)
+print(not has_id)</pre></div>
+      </div>
+    </article>
+
+    <article class="stage" id="topic-3">
+      <div class="bignum">3</div>
+      <div>
+        <h3>Conditional statements</h3>
+        <p>Conditionals let a program make decisions. Python checks the conditions from top to bottom and runs only the <b>first</b> block whose condition is True. The code inside each block is <b>indented</b> (four spaces), and each condition line ends with a colon.</p>
+        <div class="kv">
+          <div class="box"><h4><code>if</code></h4><p style="margin:0">The first condition to check. Its block runs when the condition is True.</p></div>
+          <div class="box"><h4><code>elif</code></h4><p style="margin:0">Short for &ldquo;else if.&rdquo; Checked only when earlier conditions were False. You can have many.</p></div>
+          <div class="box"><h4><code>else</code></h4><p style="margin:0">The fallback. Runs when none of the conditions above were True. It has no condition.</p></div>
+        </div>
+        <p>Change the score below and run the example again to see a different branch.</p>
+        <div class="pyex" data-title="if, elif, else" data-input="85" data-label="Your score"><pre>score = int(input("Enter your score: "))
+
+if score &gt;= 90:
+    print("Grade: A")
+elif score &gt;= 80:
+    print("Grade: B")
+elif score &gt;= 70:
+    print("Grade: C")
+else:
+    print("Grade: needs improvement")</pre></div>
+      </div>
+    </article>
+
+    <article class="stage" id="topic-4">
+      <div class="bignum">4</div>
+      <div>
+        <h3>Loops</h3>
+        <p>A loop repeats a block of code so you do not have to write it many times.</p>
+        <div class="kv">
+          <div class="box"><h4><code>for</code> loop</h4><p style="margin:0">Use when you know how many times to repeat, or you want to go through every item in a collection.</p></div>
+          <div class="box"><h4><code>while</code> loop</h4><p style="margin:0">Use when you repeat until a condition becomes False. Something inside the loop must change the condition.</p></div>
+        </div>
+        <p><code>range(1, 6)</code> produces 1, 2, 3, 4, 5. The start is included and the stop value is not.</p>
+        <div class="pyex" data-title="for loops"><pre>for i in range(1, 6):
+    print("Count:", i)
+
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print("I like", fruit)</pre></div>
+        <div class="pyex" data-title="while loop"><pre>count = 3
+while count &gt; 0:
+    print("Countdown:", count)
+    count = count - 1
+print("Liftoff!")</pre></div>
+        <div class="example"><p><b>Watch out:</b> if a <code>while</code> condition never becomes False, the loop runs forever. That is why <code>count</code> changes inside the loop above. The editor&rsquo;s Stop button ends a runaway loop.</p></div>
+      </div>
+    </article>
+
+    <article class="stage" id="topic-5">
+      <div class="bignum">5</div>
+      <div>
+        <h3>Functions</h3>
+        <p>A function is a named, reusable block of code. Writing one means you can solve a small problem once and use the solution anywhere.</p>
+        <div class="kv">
+          <div class="box"><h4>Defining</h4><p style="margin:0">Use <code>def</code>, a name, parentheses, and a colon. The indented lines below are the function body.</p></div>
+          <div class="box"><h4>Calling</h4><p style="margin:0">Write the name with parentheses, like <code>greet("Maya")</code>. Defining a function does not run it; calling does.</p></div>
+          <div class="box"><h4>Parameters and return</h4><p style="margin:0">Parameters are the inputs a function expects. <code>return</code> sends a result back to the caller.</p></div>
+        </div>
+        <div class="pyex" data-title="Defining and calling functions"><pre>def greet(name):
+    return "Hello, " + name + "!"
+
+def add(a, b):
+    return a + b
+
+message = greet("Maya")
+print(message)
+print(add(3, 4))</pre></div>
+        <p>A parameter can have a default value, which is used when the caller leaves that argument out. In the example, <code>width</code> and <code>height</code> are parameters, and the numbers passed in the calls (<code>4</code>, <code>5</code>) are arguments.</p>
+        <div class="pyex" data-title="Default parameter values"><pre>def rectangle_area(width, height=1):
+    return width * height
+
+print(rectangle_area(4, 5))
+print(rectangle_area(6))</pre></div>
+        <div class="example"><p><b>print vs return:</b> <code>print()</code> shows a value on screen, but <code>return</code> hands the value back so the program can keep using it (store it, add to it, pass it to another function).</p></div>
+      </div>
+    </article>
+
+    <article class="stage" id="topic-6">
+      <div class="bignum">6</div>
+      <div>
+        <h3>User input and output</h3>
+        <p><code>input()</code> pauses the program, shows a prompt, and returns whatever the user types, <b>always as a string</b>. Convert it with <code>int()</code> or <code>float()</code> when you need a number. <code>print()</code> displays values, putting one space between items by default. You can change that with <code>sep</code>, change the ending with <code>end</code>, or build text with an <b>f-string</b> (a string starting with <code>f</code> that fills in <code>{variables}</code>).</p>
+        <p>This example asks for two answers. Separate them with a semicolon.</p>
+        <div class="pyex" data-title="input() and print()" data-input="Ada; 20" data-label="Answers (separate with ;)"><pre>name = input("Your name: ")
+age = int(input("Your age: "))
+
+print("Hello,", name)
+print("Next year you will be", age + 1)
+print("Name", "Age", sep=" | ")
+print("Loading", end="...")
+print("done")
+print(f"{name} is {age} years old")</pre></div>
+        <p>These two functions are the input and output stages of the IPO model from earlier in this page.</p>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 3 cover the program development life cycle, the input, process, output model, and an interactive Python editor.</div>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 4 cover the program development life cycle, the input, process, output model, an interactive Python editor, and Python fundamentals.</div>
 </footer>
 
 <script type="text/plain" id="py-runner">
@@ -941,6 +1159,8 @@ onmessage = function (ev) {
      input:"10"}
   ];
   var cur=0,worker=null,ready=false,failed=false,running=false,pending=false,timer=null,t0=0,reqId=0,TIMEOUT=15000;
+  var custom=null,snipId=100000,cbs={},snipQueue=[];
+  function flushCbs(msg){var k,f;snipQueue=[];for(k in cbs){f=cbs[k];delete cbs[k];f({out:"",err:msg})}}
 
   function setStatus(kind,text){statusEl.className="pill "+kind;statusEl.textContent=text}
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
@@ -970,6 +1190,14 @@ onmessage = function (ev) {
     note("Click Run to see your program\u2019s output here.");
   }
 
+  function loadCustom(c){
+    cur=-1;custom=c;
+    btns.forEach(function(b){b.setAttribute("aria-pressed","false")});
+    titleEl.textContent=c.title;code.value=c.code;inp.value=c.input;gutter();
+    if(running)stop(null);
+    note("Click Run to see your program\u2019s output here.");
+  }
+
   /* worker */
   function startWorker(){
     if(worker||failed)return;
@@ -984,9 +1212,12 @@ onmessage = function (ev) {
       var m=ev.data;
       if(m.type==="ready"){
         ready=true;setStatus("ready","Python ready");
+        snipQueue.splice(0).forEach(function(f){f()});
         if(pending){pending=false;run()}
       }else if(m.type==="fail"){
         fail("Python could not be loaded ("+m.message+"). Check your internet connection and reload the page.");
+      }else if(m.type==="result"&&cbs[m.id]){
+        var f=cbs[m.id];delete cbs[m.id];f(m.result);
       }else if(m.type==="result"&&m.id===reqId){
         finish(m.result);
       }
@@ -995,13 +1226,14 @@ onmessage = function (ev) {
   }
   function fail(msg){
     failed=true;ready=false;worker=null;running=false;pending=false;
+    flushCbs("Python is unavailable. Check your internet connection and reload the page.");
     setStatus("error","Python unavailable");note(msg);
     runBtn.disabled=false;stopBtn.hidden=true;
   }
   var io=("IntersectionObserver" in window)?new IntersectionObserver(function(en){
-    if(en[0].isIntersecting){startWorker();io.disconnect()}
+    if(en.some(function(x){return x.isIntersecting})){startWorker();io.disconnect()}
   },{rootMargin:"400px"}):null;
-  if(io)io.observe($("editor"));else startWorker();
+  if(io){io.observe($("editor"));if($("fundamentals"))io.observe($("fundamentals"))}else startWorker();
 
   /* run / stop */
   function inputs(){
@@ -1021,6 +1253,7 @@ onmessage = function (ev) {
   function stop(msg){
     clearTimeout(timer);
     if(worker){worker.terminate();worker=null}
+    flushCbs("Python was restarted. Click Run example again.");
     ready=false;running=false;pending=false;
     runBtn.disabled=false;stopBtn.hidden=true;
     out.innerHTML=msg===null?"":'<span class="err">'+esc(msg||"Stopped.")+'</span>';
@@ -1038,7 +1271,7 @@ onmessage = function (ev) {
   }
   runBtn.addEventListener("click",run);
   stopBtn.addEventListener("click",function(){stop("Stopped by you.")});
-  resetBtn.addEventListener("click",function(){load(cur)});
+  resetBtn.addEventListener("click",function(){if(cur===-1&&custom)loadCustom(custom);else load(cur)});
   clearBtn.addEventListener("click",function(){note("Output cleared.")});
 
   /* editor keys: Ctrl/Cmd+Enter runs, Tab indents, Enter keeps indentation */
@@ -1057,7 +1290,64 @@ onmessage = function (ev) {
       e.preventDefault();code.setRangeText("\n"+ind,s,code.selectionEnd,"end");gutter();
     }
   });
+  window.pyRunSnippet=function(src,answers,cb){
+    if(failed){cb({out:"",err:"Python is unavailable. Check your internet connection and reload the page."});return}
+    var id=++snipId;cbs[id]=cb;
+    var send=function(){if(worker)worker.postMessage({id:id,code:src,inputs:answers})};
+    if(ready&&worker)send();else{snipQueue.push(send);startWorker()}
+  };
+  window.pyOpenInEditor=function(c,i,t){
+    loadCustom({code:c,input:i,title:t+" (from the lessons)"});
+    $("editor").scrollIntoView();
+    setTimeout(function(){code.focus({preventScroll:true})},300);
+  };
   load(0);
+})();
+
+/* ===== Component 4: runnable examples ===== */
+(function(){
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function hl(s){
+    return esc(s).replace(/("[^"\n]*"|'[^'\n]*')|(#.*)|\b(if|elif|else|for|while|in|def|return|and|or|not|True|False|print|input|int|float|str|type|range)\b/g,function(m,a,b,c){
+      return a?'<span class="s">'+a+'</span>':b?'<span class="c">'+b+'</span>':'<span class="k">'+c+'</span>'});
+  }
+  document.querySelectorAll(".pyex").forEach(function(box){
+    var pre=box.querySelector("pre"),src=pre.textContent.replace(/\n$/,"")+"\n";
+    pre.innerHTML=hl(src);
+    pre.setAttribute("aria-label","Python example: "+(box.getAttribute("data-title")||""));
+    var hasIn=box.hasAttribute("data-input"),field=null;
+    var bar=document.createElement("div");bar.className="pybar";
+    var run=document.createElement("button");run.type="button";run.className="btn";run.textContent="Run example";
+    var open=document.createElement("button");open.type="button";open.className="btn ghost";open.textContent="Open in editor";
+    bar.appendChild(run);bar.appendChild(open);
+    if(hasIn){
+      var lab=document.createElement("label");lab.appendChild(document.createTextNode((box.getAttribute("data-label")||"Input")+" "));
+      field=document.createElement("input");field.type="text";field.value=box.getAttribute("data-input");field.autocomplete="off";field.spellcheck=false;
+      lab.appendChild(field);bar.appendChild(lab);
+    }
+    var out=document.createElement("div");out.className="pyout";out.setAttribute("aria-live","polite");out.hidden=true;
+    box.appendChild(bar);box.appendChild(out);
+    function answers(){
+      if(!field)return[];
+      var v=field.value.trim();
+      return v===""?[]:v.split(";").map(function(x){return x.trim()});
+    }
+    run.addEventListener("click",function(){
+      if(!window.pyRunSnippet){return}
+      run.disabled=true;out.hidden=false;
+      out.innerHTML='<span class="idle">Running\u2026 (the first run loads Python, which can take a few seconds)</span>';
+      window.pyRunSnippet(src,answers(),function(r){
+        var h=esc(r.out||"");
+        if(r.err)h+='<span class="err">'+(h&&!/\n$/.test(r.out)?"\n":"")+esc(r.err)+'</span>';
+        if(!r.out&&!r.err)h='<span class="idle">(no output)</span>';
+        out.innerHTML='<span class="lbl">OUTPUT</span>'+h;
+        run.disabled=false;
+      });
+    });
+    open.addEventListener("click",function(){
+      if(window.pyOpenInEditor)window.pyOpenInEditor(src,answers().join("\n"),box.getAttribute("data-title")||"Your example");
+    });
+  });
 })();
 </script>
 </body>
