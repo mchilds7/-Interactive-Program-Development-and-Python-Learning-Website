@@ -268,6 +268,39 @@ h4.mini{font:700 1.25rem var(--head);margin:30px 0 8px}
 .pyex .pyout .idle{color:#8fa3cf}
 .pyex .pyout .lbl{display:block;color:#8fa3cf;font:600 .78rem var(--body);margin-bottom:4px}
 @media (max-width:560px){.pybar label{margin-left:0;width:100%}.pybar input{flex:1;width:auto}}
+
+/* ===== Component 5: Exercises ===== */
+.progwrap{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.progtxt{font:700 1rem var(--head)}
+.progbar{flex:1;min-width:140px;max-width:320px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.progbar div{height:100%;width:0;background:var(--green);transition:width .3s}
+.ex5 .prob{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:18px}
+.ex5 .prob p{margin:0 0 10px}
+.ex5 .prob ul{margin:0 0 12px;padding-left:1.2em}
+.ex5 .prob li{margin:3px 0}
+.ex5 .prob table{margin:6px 0 0;max-width:340px}
+h4.mini2{font:700 1.05rem var(--head);margin:14px 0 6px}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.samples pre{margin:0;min-height:3.2em;font-size:.9rem;white-space:pre-wrap}
+.ex5 .edgrid{margin-top:20px}
+.ex5 .editor textarea{height:290px}
+.btn.good{background:var(--green);border-color:var(--green)}
+.btn.good:hover{background:#176f47;border-color:#176f47}
+.btn.small{padding:6px 14px;font-size:.92rem}
+.ex5 .btns{flex-wrap:wrap}
+.ex5 .status{margin:10px 0 0}
+.ex5 #x5-solbox pre{margin:8px 0 0;font-size:.88rem}
+.sum{font-weight:600;padding:10px 14px;border-radius:8px;margin:0 0 10px}
+.sum.pass{background:#d9f2e5;border:1px solid #9fd6b8;color:#14653f}
+.sum.fail{background:#fff1cc;border:1px solid #f3d98a;color:#6b4b00}
+.tl2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl2 li{border-left:5px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 12px;font-size:.95rem}
+.tl2 li.pass{border-left-color:var(--green)}
+.tl2 li.fail{border-left-color:var(--red)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.cmp span{display:block;font:600 .78rem var(--body);color:var(--muted);margin-bottom:2px}
+.cmp pre{margin:0;padding:8px 10px;font-size:.82rem;white-space:pre-wrap;word-break:break-word}
+@media (max-width:860px){.samples,.cmp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -283,6 +316,7 @@ h4.mini{font:700 1.25rem var(--head);margin:30px 0 8px}
         <li><a class="l" href="#ipo">IPO model</a></li>
         <li><a class="l" href="#editor">Code editor</a></li>
         <li><a class="l" href="#fundamentals">Python basics</a></li>
+        <li><a class="l" href="#exercises">Exercises</a></li>
         <li><a class="l" href="index.html">Home</a></li>
       </ul>
     </nav>
@@ -841,10 +875,34 @@ print(f"{name} is {age} years old")</pre></div>
     </article>
   </div>
 </section>
+<!-- COMPONENT 5: PROGRAMMING EXERCISES -->
+<section class="s" id="exercises">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Programming exercises</h2>
+      <p>Practice what you have learned by solving six short problems. Write your own Python code, run it, and let the checker test it against several inputs.</p>
+    </div>
+    <div class="howto">
+      <h3>How the exercises work</h3>
+      <ol>
+        <li>Choose an exercise with the numbered buttons. Your progress is shown beside them.</li>
+        <li>Read the problem, then compare the <b>sample input</b> with the <b>expected output</b>.</li>
+        <li>Write your solution in the code box. The grey comments in the starter code are only suggestions.</li>
+        <li>Click <b>Run</b> to try your program with the answers in the Program input box. Change them to test other values.</li>
+        <li>Click <b>Check my solution</b> to test your code with several inputs. Each test shows what was expected and what your program printed.</li>
+        <li>Stuck? Use <b>Show hint</b>. Click <b>Reset</b> to start the exercise over.</li>
+      </ol>
+      <p class="note">The exercises use the same in-browser Python as the editor above, so the first run takes a few seconds to load. Your work is kept while you stay on this page and switch between exercises, but it is lost if you reload.</p>
+    </div>
+    <div class="progwrap"><span class="progtxt" id="x5Prog" aria-live="polite">Completed 0 of 6</span><div class="progbar" aria-hidden="true"><div id="x5Bar"></div></div></div>
+    <div class="exbar" role="group" aria-label="Exercises" id="x5Tabs"></div>
+    <div id="x5Panel"></div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 4 cover the program development life cycle, the input, process, output model, an interactive Python editor, and Python fundamentals.</div>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 5 cover the program development life cycle, the input, process, output model, an interactive Python editor, Python fundamentals, and practice exercises.</div>
 </footer>
 
 <script type="text/plain" id="py-runner">
@@ -1292,8 +1350,21 @@ onmessage = function (ev) {
   });
   window.pyRunSnippet=function(src,answers,cb){
     if(failed){cb({out:"",err:"Python is unavailable. Check your internet connection and reload the page."});return}
-    var id=++snipId;cbs[id]=cb;
-    var send=function(){if(worker)worker.postMessage({id:id,code:src,inputs:answers})};
+    var id=++snipId,tm=null;
+    cbs[id]=function(r){clearTimeout(tm);cb(r)};
+    var send=function(){
+      if(!worker)return;
+      worker.postMessage({id:id,code:src,inputs:answers});
+      tm=setTimeout(function(){
+        var f=cbs[id];if(!f)return;delete cbs[id];
+        if(worker){worker.terminate();worker=null}
+        flushCbs("Python was restarted. Please try again.");
+        ready=false;
+        if(running){clearTimeout(timer);running=false;runBtn.disabled=false;stopBtn.hidden=true;note("Python was restarted. Click Run again.")}
+        startWorker();
+        cb({out:"",err:"Stopped: the program ran for more than 10 seconds. It may contain a loop that never ends."});
+      },10000);
+    };
     if(ready&&worker)send();else{snipQueue.push(send);startWorker()}
   };
   window.pyOpenInEditor=function(c,i,t){
@@ -1348,6 +1419,131 @@ onmessage = function (ev) {
       if(window.pyOpenInEditor)window.pyOpenInEditor(src,answers().join("\n"),box.getAttribute("data-title")||"Your example");
     });
   });
+})();
+
+/* ===== Component 5: Programming exercises ===== */
+(function(){
+  var EXD=[{"title": "Personalized Greeting", "level": "Beginner", "problem": "<p>Write a program that asks the user to enter their name and then displays a personalized greeting.<\/p>", "reqs": ["Use <code>input()<\/code> to read the name.", "Print exactly <code>Hello, NAME!<\/code>, with the name in place of NAME and an exclamation mark at the end."], "starter": "# Exercise 1: Personalized Greeting\n# Step 1: ask the user for their name with input()\n# Step 2: print the greeting, for example: Hello, Ada!\n\n", "hint": "Join the pieces with +, like \"Hello, \" + name + \"!\". If you use print(\"Hello,\", name, \"!\"), Python adds an extra space before the exclamation mark.", "solution": "name = input(\"Enter your name: \")\nprint(\"Hello, \" + name + \"!\")\n", "criteria": "", "sampleInput": "Ada", "tests": [{"in": ["Ada"], "out": "Hello, Ada!"}, {"in": ["Maya"], "out": "Hello, Maya!"}, {"in": ["Sam Lee"], "out": "Hello, Sam Lee!"}]}, {"title": "Simple Calculator", "level": "Beginner", "problem": "<p>Write a program that asks the user for two numbers and then calculates their sum, difference, product, and quotient.<\/p>", "reqs": ["Read both numbers with <code>input()<\/code> and convert them with <code>float()<\/code>.", "Print four lines in this order, each starting with its label: <code>Sum:<\/code>, <code>Difference:<\/code>, <code>Product:<\/code>, <code>Quotient:<\/code>.", "The difference is first number minus second number, and the quotient is first divided by second.", "If the second number is 0, print <code>Quotient: undefined<\/code> instead of dividing."], "starter": "# Exercise 2: Simple Calculator\n# Read two numbers, then print their sum, difference, product, and quotient.\n# Remember: input() gives text, so convert it with float().\n\n", "hint": "Store the numbers as a and b. Print each result like print(\"Sum:\", a + b). Use if b == 0: before the division line.", "solution": "a = float(input(\"First number: \"))\nb = float(input(\"Second number: \"))\nprint(\"Sum:\", a + b)\nprint(\"Difference:\", a - b)\nprint(\"Product:\", a * b)\nif b == 0:\n    print(\"Quotient: undefined\")\nelse:\n    print(\"Quotient:\", a / b)\n", "criteria": "", "sampleInput": "8\n2", "tests": [{"in": ["8", "2"], "out": "Sum: 10.0\nDifference: 6.0\nProduct: 16.0\nQuotient: 4.0"}, {"in": ["7", "2"], "out": "Sum: 9.0\nDifference: 5.0\nProduct: 14.0\nQuotient: 3.5"}, {"in": ["10", "4"], "out": "Sum: 14.0\nDifference: 6.0\nProduct: 40.0\nQuotient: 2.5"}, {"in": ["5", "0"], "out": "Sum: 5.0\nDifference: 5.0\nProduct: 0.0\nQuotient: undefined"}, {"in": ["-3", "1.5"], "out": "Sum: -1.5\nDifference: -4.5\nProduct: -4.5\nQuotient: -2.0"}]}, {"title": "Student Grade Calculator", "level": "Intermediate", "problem": "<p>Write a program that asks for a student&rsquo;s score (a whole number) and displays the matching letter grade using the criteria below.<\/p>", "reqs": ["Read the score with <code>int(input(...))<\/code>.", "Print <code>Grade: X<\/code>, where X is the letter grade.", "If the score is below 0 or above 100, print <code>Invalid score<\/code> instead."], "starter": "# Exercise 3: Student Grade Calculator\n# Read a score, then print the letter grade using if / elif / else.\n\n", "hint": "Check the invalid range first (score < 0 or score > 100). Then test from the top: if score >= 90, elif score >= 80, and so on, with else for F.", "solution": "score = int(input(\"Enter the score: \"))\nif score < 0 or score > 100:\n    print(\"Invalid score\")\nelif score >= 90:\n    print(\"Grade: A\")\nelif score >= 80:\n    print(\"Grade: B\")\nelif score >= 70:\n    print(\"Grade: C\")\nelif score >= 60:\n    print(\"Grade: D\")\nelse:\n    print(\"Grade: F\")\n", "criteria": "<table><thead><tr><th>Score<\/th><th>Letter grade<\/th><\/tr><\/thead><tbody><tr><td>90 to 100<\/td><td>A<\/td><\/tr><tr><td>80 to 89<\/td><td>B<\/td><\/tr><tr><td>70 to 79<\/td><td>C<\/td><\/tr><tr><td>60 to 69<\/td><td>D<\/td><\/tr><tr><td>0 to 59<\/td><td>F<\/td><\/tr><\/tbody><\/table>", "sampleInput": "95", "tests": [{"in": ["95"], "out": "Grade: A"}, {"in": ["90"], "out": "Grade: A"}, {"in": ["89"], "out": "Grade: B"}, {"in": ["80"], "out": "Grade: B"}, {"in": ["72"], "out": "Grade: C"}, {"in": ["65"], "out": "Grade: D"}, {"in": ["59"], "out": "Grade: F"}, {"in": ["0"], "out": "Grade: F"}, {"in": ["105"], "out": "Invalid score"}]}, {"title": "Even or Odd Number", "level": "Beginner", "problem": "<p>Write a program that asks the user for an integer and determines whether it is even or odd.<\/p>", "reqs": ["Read the integer with <code>int(input(...))<\/code>.", "Print <code>NUMBER is even<\/code> or <code>NUMBER is odd<\/code>, with the number in place of NUMBER.", "Zero is even, and negative numbers should work too."], "starter": "# Exercise 4: Even or Odd Number\n# Hint: the % operator gives the remainder after division.\n\n", "hint": "number % 2 is the remainder after dividing by 2. It is 0 for even numbers and 1 for odd numbers. Use print(number, \"is even\").", "solution": "number = int(input(\"Enter an integer: \"))\nif number % 2 == 0:\n    print(number, \"is even\")\nelse:\n    print(number, \"is odd\")\n", "criteria": "", "sampleInput": "4", "tests": [{"in": ["4"], "out": "4 is even"}, {"in": ["7"], "out": "7 is odd"}, {"in": ["0"], "out": "0 is even"}, {"in": ["-3"], "out": "-3 is odd"}, {"in": ["100"], "out": "100 is even"}]}, {"title": "Multiplication Table", "level": "Beginner", "problem": "<p>Write a program that asks the user for a number and displays its multiplication table from 1 to 10.<\/p>", "reqs": ["Read the number with <code>int(input(...))<\/code>.", "Print ten lines in the format <code>7 x 3 = 21<\/code>.", "Use a loop instead of writing ten separate print statements."], "starter": "# Exercise 5: Multiplication Table\n# Use a for loop with range(1, 11) to go from 1 to 10.\n\n", "hint": "range(1, 11) gives 1 through 10. Inside the loop, use print(n, \"x\", i, \"=\", n * i).", "solution": "n = int(input(\"Enter a number: \"))\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)\n", "criteria": "", "sampleInput": "7", "tests": [{"in": ["7"], "out": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"}, {"in": ["12"], "out": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120"}, {"in": ["1"], "out": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10"}]}, {"title": "Sum of 1 to N", "level": "Challenge", "problem": "<p>Write a program that asks for a positive whole number N and adds up all the whole numbers from 1 to N.<\/p>", "reqs": ["Read N with <code>int(input(...))<\/code>.", "Use a loop and a running total.", "Print exactly <code>Sum of 1 to N is TOTAL<\/code>, for example <code>Sum of 1 to 4 is 10<\/code>."], "starter": "# Exercise 6 (Challenge): Sum of 1 to N\n# Keep a running total and add each number to it inside a loop.\n\n", "hint": "Start with total = 0. Then for i in range(1, n + 1): total = total + i. Print after the loop ends, not inside it.", "solution": "n = int(input(\"Enter N: \"))\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(\"Sum of 1 to\", n, \"is\", total)\n", "criteria": "", "sampleInput": "10", "tests": [{"in": ["10"], "out": "Sum of 1 to 10 is 55"}, {"in": ["5"], "out": "Sum of 1 to 5 is 15"}, {"in": ["1"], "out": "Sum of 1 to 1 is 1"}, {"in": ["100"], "out": "Sum of 1 to 100 is 5050"}]}];
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function norm(s){return String(s).replace(/\r/g,"").split("\n").map(function(l){return l.replace(/\s+/g," ").trim()}).join("\n").trim()}
+  function prefix(ans){
+    return "import builtins as _b\n_ans = "+JSON.stringify(ans)+"\ndef _fake(prompt=''):\n    if not _ans:\n        raise EOFError('input() was called more times than your program should need')\n    return _ans.pop(0)\n_b.input = _fake\ndel _b\n";
+  }
+  var state=EXD.map(function(e){return{code:e.starter,input:e.sampleInput,out:'<span class="idle">Click Run to see your program\u2019s output here.</span>',res:"",passed:false,hint:false,sol:false}});
+  var cur=0,tabsEl=$("x5Tabs"),panel=$("x5Panel"),prog=$("x5Prog"),bar=$("x5Bar"),tbtn=[];
+
+  EXD.forEach(function(e,i){
+    var b=document.createElement("button");b.type="button";b.addEventListener("click",function(){show(i)});
+    tabsEl.appendChild(b);tbtn.push(b);
+  });
+  function tabs(){
+    var n=0;
+    EXD.forEach(function(e,i){
+      if(state[i].passed)n++;
+      tbtn[i].textContent="Exercise "+(i+1)+(state[i].passed?" \u2713":"");
+      tbtn[i].setAttribute("aria-pressed",i===cur);
+    });
+    prog.textContent="Completed "+n+" of "+EXD.length;
+    bar.style.width=(100*n/EXD.length)+"%";
+  }
+
+  function wire(ta,gut,onRun){
+    function g(){var n=ta.value.split("\n").length,s="";for(var i=1;i<=n;i++)s+=i+(i<n?"\n":"");gut.textContent=s;gut.scrollTop=ta.scrollTop}
+    var tabMoves=false;
+    ta.addEventListener("input",g);
+    ta.addEventListener("scroll",function(){gut.scrollTop=ta.scrollTop});
+    ta.addEventListener("keydown",function(e){
+      if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();onRun();return}
+      if(e.key==="Escape"){tabMoves=true;return}
+      if(e.key==="Tab"&&!e.shiftKey){if(tabMoves){tabMoves=false;return}e.preventDefault();ta.setRangeText("    ",ta.selectionStart,ta.selectionEnd,"end");g();return}
+      tabMoves=false;
+      if(e.key==="Enter"&&!e.shiftKey&&!e.altKey){
+        var s=ta.selectionStart,b=ta.value.slice(0,s),line=b.slice(b.lastIndexOf("\n")+1),ind=line.match(/^\s*/)[0];
+        if(/:\s*$/.test(line))ind+="    ";
+        e.preventDefault();ta.setRangeText("\n"+ind,s,ta.selectionEnd,"end");g();
+      }
+    });
+    g();
+  }
+
+  function show(i){
+    cur=i;var e=EXD[i],st=state[i];
+    var h='<div class="ex5"><div class="edhead"><h3>Exercise '+(i+1)+': '+esc(e.title)+'</h3><span class="pill">'+esc(e.level)+'</span></div>'+
+      '<div class="prob">'+e.problem+'<h4 class="mini2">Requirements</h4><ul>'+e.reqs.map(function(r){return '<li>'+r+'</li>'}).join("")+'</ul>'+(e.criteria||"")+'</div>'+
+      '<div class="samples"><div><h4 class="mini2">Sample input</h4><pre>'+esc(e.sampleInput)+'</pre></div><div><h4 class="mini2">Expected output</h4><pre>'+esc(e.tests[0].out)+'</pre></div></div>'+
+      '<p class="hint">When you click Run, your prompts and the typed answers also appear in the output. <b>Check my solution</b> compares only what your program prints, and ignores extra spaces.</p>'+
+      '<div class="edgrid"><div>'+
+        '<div class="edhead"><h3>Your code</h3></div>'+
+        '<div class="editor"><pre class="gut" id="x5-gut" aria-hidden="true">1</pre><textarea id="x5-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Exercise '+(i+1)+' code editor"></textarea></div>'+
+        '<div class="btns"><button type="button" class="btn" id="x5-run">Run</button><button type="button" class="btn good" id="x5-check">Check my solution</button><button type="button" class="btn ghost" id="x5-reset">Reset</button></div>'+
+        '<div class="btns"><button type="button" class="btn ghost small" id="x5-hint">Show hint</button><button type="button" class="btn ghost small" id="x5-sol">Show solution</button></div>'+
+        '<div id="x5-hintbox" class="status" hidden></div><div id="x5-solbox" hidden><p class="hint">Try on your own first. Then compare your approach with this solution.</p><pre id="x5-solcode"></pre></div>'+
+      '</div><div>'+
+        '<div class="edhead"><h3><label for="x5-input">Program input</label></h3></div>'+
+        '<textarea id="x5-input" class="inbox" rows="3" spellcheck="false"></textarea><p class="hint">One answer per line. Each <code>input()</code> call uses the next line.</p>'+
+        '<div class="edhead"><h3>Output</h3></div><pre class="console" id="x5-out" aria-live="polite"></pre>'+
+        '<div class="edhead"><h3>Test results</h3></div><div id="x5-res" aria-live="polite"></div>'+
+      '</div></div></div>';
+    panel.innerHTML=h;
+    var code=$("x5-code"),inp=$("x5-input"),out=$("x5-out"),res=$("x5-res"),run=$("x5-run"),chk=$("x5-check"),
+        hb=$("x5-hintbox"),sb=$("x5-solbox");
+    code.value=st.code;inp.value=st.input;out.innerHTML=st.out;
+    res.innerHTML=st.res||'<p class="hint">Click <b>Check my solution</b> to test your code against several inputs.</p>';
+    hb.textContent=e.hint;hb.hidden=!st.hint;$("x5-hint").textContent=st.hint?"Hide hint":"Show hint";
+    $("x5-solcode").textContent=e.solution;sb.hidden=!st.sol;$("x5-sol").textContent=st.sol?"Hide solution":"Show solution";
+    wire(code,$("x5-gut"),doRun);
+    code.addEventListener("input",function(){st.code=code.value});
+    inp.addEventListener("input",function(){st.input=inp.value});
+
+    function busy(b){run.disabled=b;chk.disabled=b}
+    function answers(){var v=inp.value.replace(/\r/g,"").replace(/\n$/,"");return v===""?[]:v.split("\n")}
+    function doRun(){
+      if(!window.pyRunSnippet||run.disabled)return;
+      busy(true);out.innerHTML='<span class="idle">Running\u2026 (the first run loads Python, which can take a few seconds)</span>';
+      window.pyRunSnippet(code.value,answers(),function(r){
+        var o=esc(r.out||"");
+        if(r.err)o+='<span class="err">'+(o&&!/\n$/.test(r.out)?"\n":"")+esc(r.err)+'</span>';
+        if(!r.out&&!r.err)o='<span class="idle">(The program finished without printing anything.)</span>';
+        out.innerHTML=o;st.out=o;busy(false);
+      });
+    }
+    run.addEventListener("click",doRun);
+    chk.addEventListener("click",function(){
+      if(!window.pyRunSnippet||chk.disabled)return;
+      busy(true);res.innerHTML='<p class="hint">Checking your solution\u2026 (the first run loads Python, which can take a few seconds)</p>';
+      var k=0,ok=0,items="";
+      (function next(){
+        if(k>=e.tests.length){
+          var all=ok===e.tests.length;
+          var sum='<p class="'+(all?"sum pass":"sum fail")+'">'+(all?"All "+e.tests.length+" tests passed. Nice work!":"Passed "+ok+" of "+e.tests.length+" tests. Read the differences below, fix your code, and check again.")+'</p>';
+          st.res=sum+'<ul class="tl2">'+items+'</ul>';res.innerHTML=st.res;
+          if(all){st.passed=true;tabs()}
+          busy(false);return;
+        }
+        var t=e.tests[k],label="Test "+(k+1)+" (input: "+esc(t.in.join(", "))+")";k++;
+        window.pyRunSnippet(prefix(t.in)+code.value,[],function(r){
+          if(r.err){
+            var last=r.err.trim().split("\n").pop();
+            items+='<li class="fail"><b>'+label+': error</b><div class="cmp"><div><span>Python says</span><pre>'+esc(last)+'</pre></div></div></li>';
+          }else if(norm(r.out)===norm(t.out)){
+            ok++;items+='<li class="pass"><b>'+label+': passed</b></li>';
+          }else{
+            items+='<li class="fail"><b>'+label+': different output</b><div class="cmp"><div><span>Expected</span><pre>'+esc(t.out)+'</pre></div><div><span>Your output</span><pre>'+esc(r.out.trim()||"(nothing printed)")+'</pre></div></div></li>';
+          }
+          next();
+        });
+      })();
+    });
+    $("x5-reset").addEventListener("click",function(){
+      var keep=st.passed;state[i]={code:e.starter,input:e.sampleInput,out:'<span class="idle">Click Run to see your program\u2019s output here.</span>',res:"",passed:keep,hint:false,sol:false};
+      show(i);
+    });
+    $("x5-hint").addEventListener("click",function(){st.hint=!st.hint;hb.hidden=!st.hint;this.textContent=st.hint?"Hide hint":"Show hint"});
+    $("x5-sol").addEventListener("click",function(){st.sol=!st.sol;sb.hidden=!st.sol;this.textContent=st.sol?"Hide solution":"Show solution"});
+    tabs();
+  }
+  show(0);
 })();
 </script>
 </body>
