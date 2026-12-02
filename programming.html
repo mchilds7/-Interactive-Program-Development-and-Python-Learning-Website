@@ -340,6 +340,28 @@ h4.mini2{font:700 1.05rem var(--head);margin:14px 0 6px}
 .maprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start;margin-top:8px}
 .maprow pre,.maprow table{margin:0}
 @media (max-width:860px){.fcgrid,.maprow{grid-template-columns:1fr}.fcdiagram{position:static}}
+
+/* ===== Component 7: Videos ===== */
+.vnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:32px}
+.vnav b{margin-right:4px}
+.vnav a{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 14px;text-decoration:none;color:var(--ink);font-size:.93rem;font-weight:500}
+.vnav a:hover{background:var(--blue-soft)}
+.vtopic{padding:36px 0;border-top:2px solid var(--ink)}
+.vtopic:first-of-type{border-top:0;padding-top:0}
+.vtopic>h3{font-size:1.8rem;margin-bottom:6px}
+.vintro{color:var(--muted);margin-bottom:22px}
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:24px;max-width:920px}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vinfo{margin:16px 0}
+.vinfo h4{font:700 1.4rem var(--head);margin:0 0 6px;letter-spacing:-.01em}
+.vinfo p{margin:0 0 8px}
+.vsrc{font-size:.92rem;color:var(--muted)}
+.learned{background:#eaf6ef;border:1px solid #b7dcc7;border-left:6px solid var(--green);border-radius:8px;padding:14px 20px}
+.learned h5{font:700 1.15rem var(--head);margin:0 0 8px;color:#14653f}
+.learned ul{margin:0;padding-left:1.2em}
+.learned li{margin:6px 0}
+.vcredit{color:var(--muted);font-size:.92rem;max-width:80ch}
 </style>
 </head>
 <body>
@@ -357,6 +379,7 @@ h4.mini2{font:700 1.05rem var(--head);margin:14px 0 6px}
         <li><a class="l" href="#fundamentals">Python basics</a></li>
         <li><a class="l" href="#exercises">Exercises</a></li>
         <li><a class="l" href="#flowcharts">Flowcharts</a></li>
+        <li><a class="l" href="#videos">Videos</a></li>
         <li><a class="l" href="index.html">Home</a></li>
       </ul>
     </nav>
@@ -1002,10 +1025,150 @@ print(f"{name} is {age} years old")</pre></div>
     </div>
   </div>
 </section>
+<!-- COMPONENT 7: VIDEO CENTER -->
+<section class="s" id="videos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Program development video center</h2>
+      <p>Watch short lessons from experienced teachers, organized by programming topic. Each video plays right here on the page, and each one has a &ldquo;What I Learned&rdquo; summary of the key ideas.</p>
+    </div>
+    <nav class="vnav" aria-label="Video topics"><b>Jump to:</b>
+      <a href="#v-intro">Introduction to Programming and Program Development</a>
+      <a href="#v-python-basics">Python Basics: Variables, Input, and Output</a>
+      <a href="#v-conditionals-loops">Python Conditional Statements and Loops</a>
+      <a href="#v-functions">Python Functions</a>
+      <a href="#v-algorithms">Algorithms and Pseudocode</a>
+      <a href="#v-debugging">Debugging and Testing</a>
+    </nav>
+    <div class="vtopic" id="v-intro">
+      <h3>Introduction to Programming and Program Development</h3>
+      <p class="vintro">Start here. What programming is, how code gets written, and what computers can do for us.</p>
+<article class="vcard">
+  <div class="vframe"><iframe src="https://www.youtube.com/embed/zOjov-2OZ0E?start=5&end=1243&rel=0" title="What Is Programming?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="vinfo">
+    <h4>What Is Programming?</h4>
+    <p>An absolute-beginner introduction to programming. It explains what programming is, how we write code, how we get information from computers, and what computers can do. The video says the ideas apply to every programming language.</p>
+    <p class="vsrc"><b>Source:</b> &ldquo;Introduction to Programming and Computer Science - Full Course&rdquo; by freeCodeCamp.org (course created by Steven and Sean of NullPointer Exception), on YouTube. This lesson plays from 0:05 to 20:43 (about 20 min). <a href="https://www.youtube.com/watch?v=zOjov-2OZ0E&t=5s" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+  <div class="learned"><h5>What I Learned</h5><ul>
+    <li>Programming means writing precise, step-by-step instructions that tell a computer what to do. A computer follows them exactly, so the instructions have to be clear and complete.</li>
+    <li>Code is written in a programming language, and that language is translated so the computer can run it. This is why choosing a readable language such as Python makes learning easier.</li>
+    <li>Programs get information in, work with it, and give results back out. This is the input, process, output idea from Component 2 of this site.</li>
+    <li>Big problems become manageable when they are broken into many small, simple operations that a computer can carry out.</li>
+  </ul></div>
+</article>
+    </div>
+    <div class="vtopic" id="v-python-basics">
+      <h3>Python Basics: Variables, Input, and Output</h3>
+      <p class="vintro">Your first Python program and the building blocks it uses.</p>
+<article class="vcard">
+  <div class="vframe"><iframe src="https://www.youtube.com/embed/_uQrJ0TkZlc?start=370&end=1771&rel=0" title="Your First Python Program, Variables, and Input" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="vinfo">
+    <h4>Your First Python Program, Variables, and Input</h4>
+    <p>Mosh Hamedani walks through writing a first Python program, how Python code gets executed, how variables store values, how to receive input from the user, and how to convert between types.</p>
+    <p class="vsrc"><b>Source:</b> &ldquo;Python Tutorial - Python Full Course for Beginners&rdquo; by Programming with Mosh (Mosh Hamedani), on YouTube. This lesson plays from 6:10 to 29:31 (about 23 min). <a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc&t=370s" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+  <div class="learned"><h5>What I Learned</h5><ul>
+    <li>A Python program is a list of instructions that runs from the top down. The print() function displays output on the screen.</li>
+    <li>A variable is a name that stores a value so the program can use it later. The value is stored with an assignment, such as name = &quot;Ada&quot;.</li>
+    <li>The input() function receives what the user types, and it always gives back text. To do math with it I need type conversion, such as int() or float().</li>
+    <li>Input, variables, and print() together are enough to build simple interactive programs, like the greeting and calculator examples on this site.</li>
+  </ul></div>
+</article>
+    </div>
+    <div class="vtopic" id="v-conditionals-loops">
+      <h3>Python Conditional Statements and Loops</h3>
+      <p class="vintro">How programs make decisions and repeat work.</p>
+<article class="vcard">
+  <div class="vframe"><iframe src="https://www.youtube.com/embed/_uQrJ0TkZlc?start=3497&end=4843&rel=0" title="Python Conditional Statements: if, Comparison, and Logical Operators" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="vinfo">
+    <h4>Python Conditional Statements: if, Comparison, and Logical Operators</h4>
+    <p>Covers if statements, logical operators, and comparison operators, and ends with a small weight converter program that puts them to use.</p>
+    <p class="vsrc"><b>Source:</b> &ldquo;Python Tutorial - Python Full Course for Beginners&rdquo; by Programming with Mosh (Mosh Hamedani), on YouTube. This lesson plays from 58:17 to 1:20:43 (about 22 min). <a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc&t=3497s" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+  <div class="learned"><h5>What I Learned</h5><ul>
+    <li>An if statement lets a program choose what to do. Only the block whose condition is True runs, and indentation shows which code belongs to the block.</li>
+    <li>Comparison operators such as ==, !=, &gt;, and &lt; compare two values and give True or False.</li>
+    <li>Logical operators (and, or, not) combine conditions, so a program can check several things at once.</li>
+    <li>The weight converter shows how user input and an if statement work together to choose between two different calculations.</li>
+  </ul></div>
+</article>
+<article class="vcard">
+  <div class="vframe"><iframe src="https://www.youtube.com/embed/_uQrJ0TkZlc?start=4843&end=6950&rel=0" title="Python Loops: while, for, and Nested Loops" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="vinfo">
+    <h4>Python Loops: while, for, and Nested Loops</h4>
+    <p>Introduces while loops, then builds a guessing game and a car game, and then covers for loops and nested loops.</p>
+    <p class="vsrc"><b>Source:</b> &ldquo;Python Tutorial - Python Full Course for Beginners&rdquo; by Programming with Mosh (Mosh Hamedani), on YouTube. This lesson plays from 1:20:43 to 1:55:50 (about 35 min). <a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc&t=4843s" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+  <div class="learned"><h5>What I Learned</h5><ul>
+    <li>A while loop repeats as long as its condition stays True. Something inside the loop must eventually make the condition False, or the loop never ends.</li>
+    <li>A for loop repeats a set number of times, or once for each item in a sequence, so I do not have to write the same code over and over.</li>
+    <li>A nested loop is a loop inside another loop. The inner loop runs completely for every single pass of the outer loop.</li>
+    <li>The guessing game and car game show that loops, input, and conditions are usually combined to make a real program.</li>
+  </ul></div>
+</article>
+    </div>
+    <div class="vtopic" id="v-functions">
+      <h3>Python Functions</h3>
+      <p class="vintro">Packaging code so it can be reused.</p>
+<article class="vcard">
+  <div class="vframe"><iframe src="https://www.youtube.com/embed/_uQrJ0TkZlc?start=9031&end=10422&rel=0" title="Python Functions: Parameters and Return Values" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="vinfo">
+    <h4>Python Functions: Parameters and Return Values</h4>
+    <p>Explains how to define a function, pass in parameters, use keyword arguments, return a value, and create a reusable function.</p>
+    <p class="vsrc"><b>Source:</b> &ldquo;Python Tutorial - Python Full Course for Beginners&rdquo; by Programming with Mosh (Mosh Hamedani), on YouTube. This lesson plays from 2:30:31 to 2:53:42 (about 23 min). <a href="https://www.youtube.com/watch?v=_uQrJ0TkZlc&t=9031s" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+  <div class="learned"><h5>What I Learned</h5><ul>
+    <li>A function is a named block of code. I define it once with def and run it whenever I need it by calling its name.</li>
+    <li>Parameters are the inputs a function expects, and the values I pass in when calling it are the arguments. Keyword arguments let me name them to make calls clearer.</li>
+    <li>The return statement sends a result back to the code that called the function, so the result can be stored or used in more calculations.</li>
+    <li>Reusable functions keep programs shorter and easier to fix, because a change is made in one place instead of many.</li>
+  </ul></div>
+</article>
+    </div>
+    <div class="vtopic" id="v-algorithms">
+      <h3>Algorithms and Pseudocode</h3>
+      <p class="vintro">Planning the logic before writing code. Flowcharts are covered in the interactive section of this site.</p>
+<article class="vcard">
+  <div class="vframe"><iframe src="https://www.youtube.com/embed/zOjov-2OZ0E?start=6222&end=6640&rel=0" title="What Is Pseudocode?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="vinfo">
+    <h4>What Is Pseudocode?</h4>
+    <p>A short lesson on pseudocode: writing out the steps of a program in plain language before turning them into real code.</p>
+    <p class="vsrc"><b>Source:</b> &ldquo;Introduction to Programming and Computer Science - Full Course&rdquo; by freeCodeCamp.org (course created by Steven and Sean of NullPointer Exception), on YouTube. This lesson plays from 1:43:42 to 1:50:40 (about 6 min). <a href="https://www.youtube.com/watch?v=zOjov-2OZ0E&t=6222s" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+  <div class="learned"><h5>What I Learned</h5><ul>
+    <li>Pseudocode describes an algorithm in plain, language-neutral steps. It focuses on the logic instead of the exact syntax of a programming language.</li>
+    <li>Writing the plan first makes it easier to spot mistakes in the logic early, before any code exists.</li>
+    <li>Pseudocode matches the algorithm design stage of program development, and a flowchart shows the same logic as a diagram.</li>
+    <li>Once the steps are clear, turning them into Python is mostly translating each step into a line or two of code.</li>
+  </ul></div>
+</article>
+    </div>
+    <div class="vtopic" id="v-debugging">
+      <h3>Debugging and Testing</h3>
+      <p class="vintro">Every programmer writes bugs. This is how to find and fix them.</p>
+<article class="vcard">
+  <div class="vframe"><iframe src="https://www.youtube.com/embed/zOjov-2OZ0E?start=2977&end=3625&rel=0" title="Errors and Debugging" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="vinfo">
+    <h4>Errors and Debugging</h4>
+    <p>Looks at what errors are and how to debug code, which means finding and fixing the problems in a program.</p>
+    <p class="vsrc"><b>Source:</b> &ldquo;Introduction to Programming and Computer Science - Full Course&rdquo; by freeCodeCamp.org (course created by Steven and Sean of NullPointer Exception), on YouTube. This lesson plays from 49:37 to 1:00:25 (about 10 min). <a href="https://www.youtube.com/watch?v=zOjov-2OZ0E&t=2977s" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
+  <div class="learned"><h5>What I Learned</h5><ul>
+    <li>Programs can fail in different ways: the code breaks the language rules, the code crashes while running, or the code runs but gives the wrong answer.</li>
+    <li>Debugging is the process of finding the cause of a problem and fixing it. Reading the error message carefully is the first step.</li>
+    <li>Checking the values of variables while the program runs helps me see where my idea and the real behavior stop matching.</li>
+    <li>Testing with different inputs, including unusual ones, finds bugs before users do. This is the testing and debugging stage of program development.</li>
+  </ul></div>
+</article>
+    </div>
+    <p class="vcredit">All videos belong to their original creators and are shown with YouTube&rsquo;s official embedded player. If a video does not load, use its &ldquo;Watch on YouTube&rdquo; link. The lessons here use the lessons&rsquo; own chapter timestamps to focus on one topic at a time.</p>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 6 cover the program development life cycle, the input, process, output model, an interactive Python editor, Python fundamentals, practice exercises, and flowchart visualization.</div>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 7 cover the program development life cycle, the input, process, output model, an interactive Python editor, Python fundamentals, practice exercises, flowchart visualization, and a video center.</div>
 </footer>
 
 <script type="text/plain" id="py-runner">
