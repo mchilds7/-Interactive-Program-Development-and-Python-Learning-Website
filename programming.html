@@ -301,6 +301,45 @@ h4.mini2{font:700 1.05rem var(--head);margin:14px 0 6px}
 .cmp span{display:block;font:600 .78rem var(--body);color:var(--muted);margin-bottom:2px}
 .cmp pre{margin:0;padding:8px 10px;font-size:.82rem;white-space:pre-wrap;word-break:break-word}
 @media (max-width:860px){.samples,.cmp{grid-template-columns:1fr}}
+
+/* ===== Component 6: Flowcharts ===== */
+.algo{max-width:70ch;padding-left:1.4em;margin:0 0 8px}
+.algo li{margin:4px 0}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:12px}
+.sym{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.sym svg{display:block;width:100%;max-width:120px;height:auto;margin-bottom:6px}
+.sym svg rect,.sym svg polygon{fill:var(--blue-soft);stroke:var(--ink);stroke-width:3}
+.sym h4{margin:0 0 4px;font:700 1.05rem var(--head)}
+.sym p{margin:0;font-size:.93rem;color:var(--muted)}
+.fcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.fcdiagram{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;position:sticky;top:76px}
+.fcdiagram svg{display:block;width:100%;height:auto;max-height:80vh}
+.fn{cursor:pointer}
+.fn .sh{fill:#fff;stroke:var(--ink);stroke-width:2.5;transition:fill .2s}
+.fn.vis .sh{fill:var(--blue-soft)}
+.fn.on .sh{fill:#ffd266;stroke:var(--ink);stroke-width:4}
+.fn text{font:500 15px var(--body);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.fn:hover .sh{stroke:var(--blue)}
+.fn:focus-visible{outline:none}
+.fn:focus-visible .sh{stroke:var(--amber);stroke-width:6}
+.fe{fill:none;stroke:#8c9ab3;stroke-width:2.5}
+.fe.on{stroke:var(--blue);stroke-width:4}
+.fl{font:700 14px var(--body);fill:var(--muted);text-anchor:middle}
+.fcctl{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fcctl label{font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fcctl input{font:500 1rem var(--mono);width:130px;padding:6px 10px;border:2px solid var(--line);border-radius:6px}
+.fcctl input:focus{border-color:var(--blue);outline:0}
+.fcctl .btns{margin:12px 0 0;flex-wrap:wrap}
+.fcctl .err{color:var(--red);margin:8px 0 0;min-height:1.2em}
+.fcstep{background:#fff8e6;border:1px solid #f3d98a;border-radius:10px;padding:12px 16px;margin:14px 0;min-height:7em}
+.fcstep p{margin:6px 0 0;max-width:none}
+.fcstep .sym2{display:inline-block;font:600 .8rem var(--body);background:var(--ink);color:#fff;border-radius:99px;padding:2px 10px;margin-left:6px}
+.fcvars{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:12px}
+.fcvars div{font:500 .93rem var(--mono);white-space:pre-line;margin-top:4px}
+.fcpanel .console{min-height:3.2em;margin-bottom:12px}
+.maprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start;margin-top:8px}
+.maprow pre,.maprow table{margin:0}
+@media (max-width:860px){.fcgrid,.maprow{grid-template-columns:1fr}.fcdiagram{position:static}}
 </style>
 </head>
 <body>
@@ -317,6 +356,7 @@ h4.mini2{font:700 1.05rem var(--head);margin:14px 0 6px}
         <li><a class="l" href="#editor">Code editor</a></li>
         <li><a class="l" href="#fundamentals">Python basics</a></li>
         <li><a class="l" href="#exercises">Exercises</a></li>
+        <li><a class="l" href="#flowcharts">Flowcharts</a></li>
         <li><a class="l" href="index.html">Home</a></li>
       </ul>
     </nav>
@@ -899,10 +939,73 @@ print(f"{name} is {age} years old")</pre></div>
     <div id="x5Panel"></div>
   </div>
 </section>
+<!-- COMPONENT 6: FLOWCHARTS -->
+<section class="s alt" id="flowcharts">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Flowchart and algorithm visualization</h2>
+      <p>An algorithm is a step-by-step plan, and a flowchart draws that plan as a picture. Seeing the plan makes it easier to check the logic before you write any code, and to understand how the code you write is actually executed.</p>
+    </div>
+
+    <h3 class="sub" style="margin-top:0">The problem: is a number even or odd?</h3>
+    <p>A number is even when dividing it by 2 leaves no remainder. In Python that test is <code>number % 2 == 0</code>. The algorithm in plain words:</p>
+    <ol class="algo">
+      <li><b>Start</b> the program.</li>
+      <li><b>Input</b> a number from the user.</li>
+      <li><b>Check</b> whether the number is divisible by 2 (the remainder is 0).</li>
+      <li>If the condition is true, <b>display</b> &ldquo;Even&rdquo;.</li>
+      <li>If the condition is false, <b>display</b> &ldquo;Odd&rdquo;.</li>
+      <li><b>End</b> the program.</li>
+    </ol>
+
+    <h3 class="sub">Flowchart symbols and their purpose</h3>
+    <div class="symgrid">
+      <div class="sym"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="8" y="12" width="104" height="36" rx="18"/></svg><h4>Terminator (oval)</h4><p>Marks where the flowchart <b>starts</b> or <b>ends</b>. Every flowchart has one Start and at least one End.</p></div>
+      <div class="sym"><svg viewBox="0 0 120 60" aria-hidden="true"><polygon points="8,48 28,12 112,12 92,48"/></svg><h4>Input / Output (parallelogram)</h4><p>Shows data <b>coming in</b> (reading a number) or <b>going out</b> (displaying a message). Matches <code>input()</code> and <code>print()</code>.</p></div>
+      <div class="sym"><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="10" y="12" width="100" height="36"/></svg><h4>Process (rectangle)</h4><p>An action or calculation, such as <code>total = a + b</code>. This even/odd chart needs none, but the grade chart idea would use one to compute an average.</p></div>
+      <div class="sym"><svg viewBox="0 0 120 60" aria-hidden="true"><polygon points="60,4 114,30 60,56 6,30"/></svg><h4>Decision (diamond)</h4><p>Asks a <b>yes/no question</b>. It has two exits, labelled Yes and No. Matches <code>if</code> / <code>else</code>.</p></div>
+      <div class="sym"><svg viewBox="0 0 120 60" aria-hidden="true"><defs><marker id="symarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#13203a"/></marker></defs><line x1="10" y1="30" x2="106" y2="30" stroke="#13203a" stroke-width="3" marker-end="url(#symarrow)"/></svg><h4>Flow line (arrow)</h4><p>Shows the <b>order</b> in which steps run. You always follow the arrows.</p></div>
+    </div>
+
+    <h3 class="sub">Follow the flowchart step by step</h3>
+    <div class="howto">
+      <ol>
+        <li>Choose a flowchart below. The even/odd chart is the main one; the grade calculator is an extra.</li>
+        <li>Type a whole number, such as 7 or 12.</li>
+        <li>Click <b>Next step</b> to move one symbol at a time, or <b>Auto-play</b> to watch it run. The current symbol lights up, the matching line of Python code is highlighted, and the variables and output update.</li>
+        <li>You can also click any symbol to see what it does and which code line it matches.</li>
+      </ol>
+      <p class="note">The step-through follows the same logic as the Python program. To run the real code, use <b>Open this code in the editor</b>.</p>
+    </div>
+    <div class="exbar" role="group" aria-label="Flowcharts" id="fcTabs"></div>
+    <div id="fcPanel"></div>
+
+    <h3 class="sub">How the flowchart matches the Python code</h3>
+    <p>Each symbol in the even/odd flowchart corresponds to a line of Python. Reading the flowchart from top to bottom is the same as reading the code from top to bottom, except that the diamond sends the flow down one of two paths.</p>
+    <div class="maprow">
+      <pre class="map"><span class="k">number</span> = <span class="k">int</span>(<span class="k">input</span>(<span class="s">"Enter a number: "</span>))
+<span class="k">if</span> number % 2 == 0:
+    <span class="k">print</span>(<span class="s">"Even"</span>)
+<span class="k">else</span>:
+    <span class="k">print</span>(<span class="s">"Odd"</span>)</pre>
+      <table>
+        <thead><tr><th>Flowchart symbol</th><th>Python code</th></tr></thead>
+        <tbody>
+          <tr><td>Start (terminator)</td><td>The program begins at the first line</td></tr>
+          <tr><td>Input a number (parallelogram)</td><td><code>number = int(input("Enter a number: "))</code></td></tr>
+          <tr><td>Is number divisible by 2? (diamond)</td><td><code>if number % 2 == 0:</code></td></tr>
+          <tr><td>Yes: display &ldquo;Even&rdquo; (parallelogram)</td><td><code>print("Even")</code></td></tr>
+          <tr><td>No: display &ldquo;Odd&rdquo; (parallelogram)</td><td><code>else:</code> then <code>print("Odd")</code></td></tr>
+          <tr><td>End (terminator)</td><td>The program finishes after the last line</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 5 cover the program development life cycle, the input, process, output model, an interactive Python editor, Python fundamentals, and practice exercises.</div>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 6 cover the program development life cycle, the input, process, output model, an interactive Python editor, Python fundamentals, practice exercises, and flowchart visualization.</div>
 </footer>
 
 <script type="text/plain" id="py-runner">
@@ -1542,6 +1645,204 @@ onmessage = function (ev) {
     $("x5-hint").addEventListener("click",function(){st.hint=!st.hint;hb.hidden=!st.hint;this.textContent=st.hint?"Hide hint":"Show hint"});
     $("x5-sol").addEventListener("click",function(){st.sol=!st.sol;sb.hidden=!st.sol;this.textContent=st.sol?"Hide solution":"Show solution"});
     tabs();
+  }
+  show(0);
+})();
+
+/* ===== Component 6: Flowchart visualizer ===== */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function hl(s){
+    return esc(s).replace(/("[^"\n]*")|\b(if|elif|else|print|input|int)\b/g,function(m,a,b){
+      return a?'<span class="s">'+a+'</span>':'<span class="k">'+b+'</span>'});
+  }
+  var SYM={term:"Terminator",io:"Input / Output",dec:"Decision"};
+  function N(id,type,cx,cy,w,h,lines,line,text){return{id:id,type:type,cx:cx,cy:cy,w:w,h:h,lines:lines,line:line,symbol:SYM[type],text:text}}
+  function E(from,to,pts,label,lx,ly){return{from:from,to:to,pts:pts,label:label,lx:lx,ly:ly}}
+
+  /* ---------- Flowchart 1: even or odd ---------- */
+  var EO={
+    name:"Even or odd",
+    intro:"This flowchart decides whether a number is even or odd. Use the controls to walk through it one symbol at a time.",
+    title:"Even or odd",input:"7",
+    code:['number = int(input("Enter a number: "))','if number % 2 == 0:','    print("Even")','else:','    print("Odd")'],
+    editorCode:'number = int(input("Enter a number: "))\nif number % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")\n',
+    vb:"0 0 480 540",
+    nodes:[
+      N("start","term",240,30,140,44,["Start"],null,"Marks where the algorithm begins. Nothing is calculated yet."),
+      N("input","io",240,115,210,50,["Input a number"],1,"Reads data from the user. Here the number is read and stored in the variable number."),
+      N("dec","dec",240,240,220,136,["number % 2","== 0 ?"],2,"Asks a yes/no question. If number % 2 equals 0 the answer is Yes, otherwise No. In Python this is an if / else."),
+      N("even","io",80,375,150,50,['Display "Even"'],3,"Displays the word Even. This branch runs only when the condition was true."),
+      N("odd","io",400,375,150,50,['Display "Odd"'],[4,5],"Displays the word Odd. This branch runs when the condition was false (the else part)."),
+      N("end","term",240,500,140,44,["End"],null,"Marks where the algorithm finishes. Both branches lead here.")
+    ],
+    edges:[
+      E("start","input",[[240,52],[240,90]]),
+      E("input","dec",[[240,140],[240,172]]),
+      E("dec","even",[[130,240],[80,240],[80,350]],"Yes",104,230),
+      E("dec","odd",[[350,240],[400,240],[400,350]],"No",376,230),
+      E("even","end",[[80,400],[80,455],[240,455],[240,478]]),
+      E("odd","end",[[400,400],[400,455],[240,455],[240,478]])
+    ],
+    trace:function(n){
+      var r=((n%2)+2)%2,even=r===0;
+      var S=[{id:"start",line:null,note:"The program begins. No variables exist yet.",vars:{}},
+        {id:"input",line:1,note:"The user enters "+n+". Python converts it to a whole number and stores it in the variable number.",vars:{number:n}},
+        {id:"dec",line:2,note:"Check the condition: "+n+" % 2 gives "+r+". Is "+r+" == 0? "+(even?"Yes, so follow the Yes arrow.":"No, so follow the No arrow."),vars:{number:n,"number % 2":r}}];
+      if(even)S.push({id:"even",line:3,note:'print("Even") displays Even.',vars:{number:n},out:"Even"});
+      else S.push({id:"odd",line:[4,5],note:'The condition was false, so the else part runs: print("Odd") displays Odd.',vars:{number:n},out:"Odd"});
+      S.push({id:"end",line:null,note:"Both branches lead to End. The program is finished.",vars:{number:n}});
+      return S;
+    }
+  };
+
+  /* ---------- Flowchart 2: grade calculator (extra) ---------- */
+  var GN=[N("start","term",190,28,130,40,["Start"],null,"Marks where the algorithm begins."),
+    N("input","io",190,100,220,44,["Input score"],1,"Reads the student\u2019s score and stores it in the variable score."),
+    N("d0","dec",190,200,260,92,["score < 0 or","score > 100 ?"],2,"Checks whether the score is outside the valid range 0 to 100."),
+    N("d1","dec",190,320,220,88,["score >= 90 ?"],4,"Is the score 90 or more? This is the first elif in the Python code."),
+    N("d2","dec",190,430,220,88,["score >= 80 ?"],6,"Is the score 80 or more? Only reached when the score was below 90."),
+    N("d3","dec",190,540,220,88,["score >= 70 ?"],8,"Is the score 70 or more? Only reached when the score was below 80."),
+    N("d4","dec",190,650,220,88,["score >= 60 ?"],10,"Is the score 60 or more? Only reached when the score was below 70."),
+    N("ginv","io",440,200,170,40,['Display "Invalid"'],3,"Displays Invalid score for a score outside 0 to 100."),
+    N("ga","io",440,320,170,40,['Display "Grade: A"'],5,"Displays Grade: A."),
+    N("gb","io",440,430,170,40,['Display "Grade: B"'],7,"Displays Grade: B."),
+    N("gc","io",440,540,170,40,['Display "Grade: C"'],9,"Displays Grade: C."),
+    N("gd","io",440,650,170,40,['Display "Grade: D"'],11,"Displays Grade: D."),
+    N("gf","io",190,760,170,40,['Display "Grade: F"'],[12,13],"Displays Grade: F. This is the else part: every earlier question was answered No."),
+    N("end","term",190,850,130,40,["End"],null,"Every branch ends here.")];
+  var GE=[E("start","input",[[190,48],[190,78]]),E("input","d0",[[190,122],[190,154]]),
+    E("d0","d1",[[190,246],[190,276]],"No",206,264),E("d1","d2",[[190,364],[190,386]],"No",206,380),
+    E("d2","d3",[[190,474],[190,496]],"No",206,490),E("d3","d4",[[190,584],[190,606]],"No",206,600),
+    E("d4","gf",[[190,694],[190,740]],"No",206,722),E("gf","end",[[190,780],[190,830]])];
+  [["d0","ginv",320,200],["d1","ga",300,320],["d2","gb",300,430],["d3","gc",300,540],["d4","gd",300,650]].forEach(function(r){
+    GE.push(E(r[0],r[1],[[r[2],r[3]],[355,r[3]]],"Yes",(r[2]+355)/2,r[3]-8));
+  });
+  [["ginv",200],["ga",320],["gb",430],["gc",540],["gd",650]].forEach(function(r){
+    GE.push(E(r[0],"end",[[525,r[1]],[575,r[1]],[575,815],[190,815],[190,830]]));
+  });
+  var GR={
+    name:"Grade calculator (extra)",
+    intro:"An additional flowchart for the student grade calculator. It asks a chain of decisions from the highest grade down, and stops at the first Yes.",
+    title:"Student grade calculator",input:"85",
+    code:['score = int(input("Enter the score: "))','if score < 0 or score > 100:','    print("Invalid score")','elif score >= 90:','    print("Grade: A")','elif score >= 80:','    print("Grade: B")','elif score >= 70:','    print("Grade: C")','elif score >= 60:','    print("Grade: D")','else:','    print("Grade: F")'],
+    editorCode:'score = int(input("Enter the score: "))\nif score < 0 or score > 100:\n    print("Invalid score")\nelif score >= 90:\n    print("Grade: A")\nelif score >= 80:\n    print("Grade: B")\nelif score >= 70:\n    print("Grade: C")\nelif score >= 60:\n    print("Grade: D")\nelse:\n    print("Grade: F")\n',
+    vb:"0 0 600 880",nodes:GN,edges:GE,
+    trace:function(s){
+      var V=function(){return{score:s}};
+      var S=[{id:"start",line:null,note:"The program begins. No variables exist yet.",vars:{}},
+        {id:"input",line:1,note:"The user enters "+s+". It is converted to a whole number and stored in score.",vars:V()}];
+      function dec(id,line,q,yes){S.push({id:id,line:line,note:"Check: "+q+" "+(yes?"Yes, so follow the Yes arrow.":"No, so follow the No arrow to the next question."),vars:V()})}
+      function out(id,line,t){S.push({id:id,line:line,note:"print displays: "+t,vars:V(),out:t})}
+      if(s<0||s>100){dec("d0",2,"is "+s+" < 0 or "+s+" > 100?",true);out("ginv",3,"Invalid score")}
+      else{
+        dec("d0",2,"is "+s+" < 0 or "+s+" > 100?",false);
+        var T=[[90,"d1",4,"ga",5,"A"],[80,"d2",6,"gb",7,"B"],[70,"d3",8,"gc",9,"C"],[60,"d4",10,"gd",11,"D"]],done=false;
+        for(var i=0;i<T.length&&!done;i++){
+          var t=T[i],yes=s>=t[0];dec(t[1],t[2],"is "+s+" >= "+t[0]+"?",yes);
+          if(yes){out(t[3],t[4],"Grade: "+t[5]);done=true}
+        }
+        if(!done)out("gf",[12,13],"Grade: F");
+      }
+      S.push({id:"end",line:null,note:"All paths lead to End. The program is finished.",vars:V()});
+      return S;
+    }
+  };
+  var CH=[EO,GR];
+
+  /* ---------- rendering ---------- */
+  function shape(n){
+    var x=n.cx,y=n.cy,w=n.w,h=n.h,s;
+    if(n.type==="term")s='<rect class="sh" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'"/>';
+    else if(n.type==="io"){var k=16,p=[[x-w/2,y+h/2],[x-w/2+k,y-h/2],[x+w/2,y-h/2],[x+w/2-k,y+h/2]];s='<polygon class="sh" points="'+p.join(" ")+'"/>'}
+    else{var q=[[x,y-h/2],[x+w/2,y],[x,y+h/2],[x-w/2,y]];s='<polygon class="sh" points="'+q.join(" ")+'"/>'}
+    var L=n.lines,t='<text x="'+x+'" y="'+(y-(L.length-1)*9)+'" dominant-baseline="central">';
+    L.forEach(function(l,i){t+='<tspan x="'+x+'" dy="'+(i?18:0)+'">'+esc(l)+'</tspan>'});
+    return s+t+'</text>';
+  }
+  function svg(cfg,active,vis,edgeOn){
+    var h='<svg viewBox="'+cfg.vb+'" role="group" aria-label="Flowchart: '+esc(cfg.title)+'"><defs>'+
+      '<marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c9ab3"/></marker>'+
+      '<marker id="fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2450d8"/></marker></defs>';
+    cfg.edges.forEach(function(e){
+      var on=edgeOn[e.from+"|"+e.to];
+      h+='<polyline class="fe'+(on?" on":"")+'" points="'+e.pts.join(" ")+'" marker-end="url(#'+(on?"fb":"fa")+')"/>';
+      if(e.label)h+='<text class="fl" x="'+e.lx+'" y="'+e.ly+'">'+e.label+'</text>';
+    });
+    cfg.nodes.forEach(function(n){
+      h+='<g class="fn'+(vis[n.id]?" vis":"")+(active===n.id?" on":"")+'" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.symbol+": "+n.lines.join(" "))+'">'+shape(n)+'</g>';
+    });
+    return h+'</svg>';
+  }
+
+  var tabs=$("fcTabs"),panel=$("fcPanel"),tb=[],cur=0,sts=CH.map(function(c){return{n:c.input,idx:-1,steps:null,pre:null}}),timer=null;
+  CH.forEach(function(c,i){
+    var b=document.createElement("button");b.type="button";b.textContent=c.name;b.addEventListener("click",function(){stopPlay();show(i)});
+    tabs.appendChild(b);tb.push(b);
+  });
+  function stopPlay(){if(timer){clearInterval(timer);timer=null}}
+  function compute(st,cfg){
+    var v=st.n.trim();
+    if(/^-?\d{1,9}$/.test(v)){st.steps=cfg.trace(parseInt(v,10));return true}
+    st.steps=null;return false;
+  }
+  function show(i){
+    cur=i;var cfg=CH[i],st=sts[i];
+    tb.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});
+    panel.innerHTML='<div class="fcpanel"><p class="exdesc">'+esc(cfg.intro)+'</p><div class="fcgrid"><div class="fcdiagram" id="fc-svg"></div><div>'+
+      '<div class="fcctl"><label for="fc-n">Enter a whole number <input id="fc-n" type="text" inputmode="numeric" autocomplete="off" value="'+esc(st.n)+'"></label>'+
+      '<div class="btns"><button type="button" class="btn ghost small" id="fc-back">Back</button><button type="button" class="btn small" id="fc-next">Next step</button><button type="button" class="btn ghost small" id="fc-play">Auto-play</button><button type="button" class="btn ghost small" id="fc-reset">Reset</button></div>'+
+      '<p class="err" id="fc-err" role="alert"></p></div>'+
+      '<div class="fcstep" id="fc-step" aria-live="polite"></div>'+
+      '<h4 class="mini2">Python code</h4><pre class="codeview" id="fc-code"></pre>'+
+      '<div class="fcvars"><b>Variables</b><div id="fc-vars"></div></div>'+
+      '<h4 class="mini2">Output</h4><pre class="console" id="fc-out"></pre>'+
+      '<button type="button" class="btn ghost small" id="fc-open">Open this code in the editor</button>'+
+      '</div></div></div>';
+    $("fc-n").addEventListener("input",function(){stopPlay();st.n=this.value;st.idx=-1;st.pre=null;compute(st,cfg);update()});
+    $("fc-next").addEventListener("click",function(){stopPlay();step(1)});
+    $("fc-back").addEventListener("click",function(){stopPlay();step(-1)});
+    $("fc-reset").addEventListener("click",function(){stopPlay();st.idx=-1;st.pre=null;update()});
+    $("fc-play").addEventListener("click",function(){
+      if(timer){stopPlay();update();return}
+      if(!st.steps)return;
+      st.pre=null;if(st.idx>=st.steps.length-1)st.idx=-1;
+      step(1);timer=setInterval(function(){if(st.idx>=st.steps.length-1){stopPlay();update()}else step(1)},1200);update();
+    });
+    $("fc-open").addEventListener("click",function(){if(window.pyOpenInEditor)window.pyOpenInEditor(cfg.editorCode,st.n.trim(),cfg.title)});
+    var box=$("fc-svg");
+    box.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-id]");if(g){stopPlay();st.pre=g.getAttribute("data-id");update()}});
+    box.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var g=e.target.closest&&e.target.closest("[data-id]");if(g){e.preventDefault();stopPlay();st.pre=g.getAttribute("data-id");update();var again=box.querySelector('[data-id="'+st.pre+'"]');if(again)again.focus()}}});
+    compute(st,cfg);update();
+  }
+  function step(d){
+    var st=sts[cur];if(!st.steps)return;
+    st.pre=null;st.idx=Math.max(-1,Math.min(st.steps.length-1,st.idx+d));update();
+  }
+  function update(){
+    var cfg=CH[cur],st=sts[cur],S=st.steps,ok=!!S;
+    var c=ok&&st.idx>=0?S[st.idx]:null,vis={},eon={},j;
+    if(ok)for(j=0;j<=st.idx;j++){vis[S[j].id]=1;if(j>0)eon[S[j-1].id+"|"+S[j].id]=1}
+    var node=null;if(st.pre)cfg.nodes.forEach(function(n){if(n.id===st.pre)node=n});
+    var active=node?node.id:(c?c.id:null);
+    $("fc-svg").innerHTML=svg(cfg,active,vis,eon);
+    if(active&&st.pre){var f=$("fc-svg").querySelector('[data-id="'+active+'"]');}
+    $("fc-err").textContent=ok?"":"Please enter a whole number, such as 7, 12, or -3.";
+    var sp=$("fc-step");
+    if(node)sp.innerHTML='<b>Symbol you selected</b><span class="sym2">'+esc(node.symbol)+'</span><p>'+esc(node.text)+'</p>';
+    else if(c)sp.innerHTML='<b>Step '+(st.idx+1)+' of '+S.length+'</b><span class="sym2">'+esc(cfg.nodes.filter(function(n){return n.id===c.id})[0].symbol)+'</span><p>'+esc(c.note)+'</p>'+(st.idx===S.length-1?'<p><b>Finished.</b> Click Reset or change the number to run it again.</p>':"");
+    else sp.innerHTML='<b>Ready</b><p>'+(ok?'Click <b>Next step</b> or <b>Auto-play</b> to start. You can also click any symbol in the flowchart to learn what it does.':'Enter a whole number to begin.')+'</p>';
+    var lines=node?node.line:(c?c.line:null);lines=lines==null?[]:[].concat(lines);
+    var h="";cfg.code.forEach(function(l,k){h+='<span class="ln'+(lines.indexOf(k+1)>=0?" on":"")+'"><span class="no">'+(k+1)+'</span>'+hl(l)+'</span>'});
+    $("fc-code").innerHTML=h;
+    var vars=c?c.vars:{},vt=[];for(var k in vars)vt.push(k+" = "+vars[k]);
+    $("fc-vars").textContent=vt.length?vt.join("\n"):"(no variables yet)";
+    var o=[];if(ok)for(j=0;j<=st.idx;j++)if(S[j].out)o.push(S[j].out);
+    $("fc-out").textContent=o.length?o.join("\n"):"(nothing printed yet)";
+    $("fc-back").disabled=!ok||st.idx<0;
+    $("fc-next").disabled=!ok||st.idx>=S.length-1;
+    $("fc-play").textContent=timer?"Pause":"Auto-play";$("fc-play").disabled=!ok;
   }
   show(0);
 })();
