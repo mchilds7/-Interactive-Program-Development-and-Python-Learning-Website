@@ -396,6 +396,50 @@ h4.mini2{font:700 1.05rem var(--head);margin:14px 0 6px}
 .qzrev li.no{border-left-color:var(--red)}
 .qzrev small{display:block;color:var(--muted)}
 @media (max-width:560px){.qzbox{padding:18px 16px}.qzq{font-size:1.2rem}}
+
+/* ===== Component 9: Chatbot ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cbgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.cbwin{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--amber)}
+.cbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;padding:12px 18px}
+.cbhead h3{font-size:1.2rem;color:#fff}
+.cblog{height:480px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#f4f7fc}
+.msg{display:flex}
+.msg.user{justify-content:flex-end}
+.bub{max-width:92%;padding:10px 14px;border-radius:14px;font-size:.98rem;line-height:1.55;overflow-wrap:anywhere}
+.msg.bot .bub{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.user .bub{background:var(--blue);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap;font-family:var(--body)}
+.bub p{margin:0 0 .6em;max-width:none}
+.bub p:last-child,.bub ul:last-child,.bub ol:last-child{margin-bottom:0}
+.bub ul,.bub ol{margin:0 0 .6em;padding-left:1.3em}
+.bub li{margin:2px 0}
+.bub .note{background:#fff1cc;border:1px solid #f3d98a;border-radius:6px;padding:4px 10px;font-size:.88rem}
+.bub .cb{margin:.4em 0 .8em}
+.bub .cb pre{margin:0;border-radius:8px 8px 0 0;font-size:.85rem;padding:10px 14px}
+.cbbtn{display:block;width:100%;font:600 .82rem var(--body);background:#1c2f55;color:#ffcf5c;border:0;border-radius:0 0 8px 8px;padding:5px;cursor:pointer}
+.cbbtn:hover{background:#2c4373}
+.cbchips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 0;min-height:10px;background:#f4f7fc}
+.cbchips button{font:500 .88rem var(--body);background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:99px;padding:5px 12px;cursor:pointer}
+.cbchips button:hover{background:var(--blue-soft)}
+.cbform{display:flex;gap:10px;align-items:flex-end;padding:12px 16px;background:#f4f7fc}
+.cbform textarea{flex:1;resize:none;font:400 1rem/1.5 var(--body);padding:10px 12px;border:2px solid var(--line);border-radius:10px;max-height:200px;background:#fff;color:var(--ink)}
+.cbform textarea:focus{border-color:var(--blue);outline:0}
+.cbhint{padding:0 16px 14px;margin:0;background:#f4f7fc}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:cbd 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes cbd{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.cbside h3{font-size:1.2rem;margin-bottom:10px}
+.cbqs{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.cbqs button{all:unset;box-sizing:border-box;width:100%;padding:8px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500;font-size:.95rem}
+.cbqs button:hover{background:var(--blue-soft)}
+.cbqs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.aiset{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.92rem}
+.aiset summary{cursor:pointer;font-weight:600}
+.aiset label{display:grid;gap:4px;font-weight:500;margin-top:10px}
+.aiset input,.aiset select{font:400 .95rem var(--mono);padding:6px 8px;border:2px solid var(--line);border-radius:6px;width:100%;background:#fff;color:var(--ink)}
+@media (max-width:860px){.cbgrid{grid-template-columns:1fr}.cblog{height:420px}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.6}}
 </style>
 </head>
 <body>
@@ -415,6 +459,7 @@ h4.mini2{font:700 1.05rem var(--head);margin:14px 0 6px}
         <li><a class="l" href="#flowcharts">Flowcharts</a></li>
         <li><a class="l" href="#videos">Videos</a></li>
         <li><a class="l" href="#quiz">Quiz</a></li>
+        <li><a class="l" href="#chatbot">Tutor chatbot</a></li>
         <li><a class="l" href="index.html">Home</a></li>
       </ul>
     </nav>
@@ -1210,10 +1255,62 @@ print(f"{name} is {age} years old")</pre></div>
     <div class="qzbox" id="qz"></div>
   </div>
 </section>
+<!-- COMPONENT 9: PYTHON TUTOR CHATBOT -->
+<section class="s" id="chatbot">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Python tutor chatbot</h2>
+      <p>Ask the tutor about programming. It explains concepts, walks through a program line by line, runs your code to find errors, and helps you with the exercises on this page.</p>
+    </div>
+    <div class="cbgrid">
+      <div class="cbwin">
+        <div class="cbhead"><h3>Python Tutor</h3><span class="pill ready" id="cbPill">Built-in tutor</span></div>
+        <div class="cblog" id="cbLog" role="log" aria-live="polite" aria-label="Conversation with the Python tutor"></div>
+        <div class="cbchips" id="cbChips" aria-label="Suggested questions"></div>
+        <form class="cbform" id="cbForm">
+          <label for="cbInput" class="sr">Ask a question or paste Python code</label>
+          <textarea id="cbInput" rows="1" placeholder="Ask a question, or paste Python code or an error message..." autocomplete="off"></textarea>
+          <button type="submit" class="btn" id="cbSend">Send</button>
+        </form>
+        <p class="hint cbhint">Enter sends, Shift+Enter adds a new line. When you paste code, the tutor runs it with real Python. Code that uses <code>input()</code> is run with sample answers. <button type="button" class="link" id="cbClear">Clear chat</button></p>
+      </div>
+      <aside class="cbside">
+        <h3>What can I ask?</h3>
+        <ul class="cbqs">
+          <li><button type="button" class="cbq" data-q="What is programming?">Programming concepts</button></li>
+          <li><button type="button" class="cbq" data-q="Explain variables and data types">Variables and data types</button></li>
+          <li><button type="button" class="cbq" data-q="Explain input, process, and output">Input, process, and output</button></li>
+          <li><button type="button" class="cbq" data-q="What is Python syntax?">Python syntax</button></li>
+          <li><button type="button" class="cbq" data-q="Explain conditional statements">Conditional statements</button></li>
+          <li><button type="button" class="cbq" data-q="Explain loops">Loops</button></li>
+          <li><button type="button" class="cbq" data-q="Explain functions">Functions</button></li>
+          <li><button type="button" class="cbq" data-q="What are common Python errors?">Common Python errors</button></li>
+          <li><button type="button" class="cbq" data-q="Explain exercises">The programming exercises</button></li>
+          <li><button type="button" id="cbSample">Step-by-step: explain a sample program</button></li>
+        </ul>
+        <details class="aiset">
+          <summary>Optional: connect a real AI model</summary>
+          <p>The built-in tutor works with no setup. To get answers from a large language model instead, choose a mode below. A key is kept only in this page&rsquo;s memory, is never saved or placed in the site&rsquo;s code, and requests go straight to the provider. Do not enter a key on a shared computer.</p>
+          <label>Mode
+            <select id="cbMode"><option value="builtin">Built-in tutor (default)</option><option value="claude">Claude API (my own key)</option><option value="proxy">My own proxy URL</option></select>
+          </label>
+          <div id="cbClaude" hidden>
+            <label>API key <input id="cbKey" type="password" autocomplete="off" spellcheck="false"></label>
+            <label>Model <input id="cbModel" type="text" value="claude-haiku-5-5" spellcheck="false"></label>
+          </div>
+          <div id="cbProxy" hidden>
+            <label>Proxy URL <input id="cbUrl" type="url" placeholder="https://your-proxy.example.com" spellcheck="false"></label>
+            <p class="hint">The proxy receives JSON with <code>system</code> and <code>messages</code> and replies with <code>{"reply": "..."}</code>.</p>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 8 cover the program development life cycle, the input, process, output model, an interactive Python editor, Python fundamentals, practice exercises, flowchart visualization, a video center, and a quiz.</div>
+  <div class="wrap">Assignment 13: Program Development and Python Learning Website. Components 1 to 9 cover the program development life cycle, the input, process, output model, an interactive Python editor, Python fundamentals, practice exercises, flowchart visualization, a video center, a quiz, and a tutor chatbot.</div>
 </footer>
 
 <script type="text/plain" id="py-runner">
@@ -2149,6 +2246,324 @@ onmessage = function (ev) {
     document.getElementById("qzq").focus({preventScroll:true});
   }
   start();
+})();
+
+/* ===== Component 9: Python tutor chatbot ===== */
+(function(){
+  var KB=[{"id": "what-programming", "k": ["what is programming", "programming mean", "what is coding", "what is code", "why program", "why learn programming", "why is programming important", "importance of programming", "basic programming concept", "programming concept", "programming basics", "explain programming", "learn programming"], "a": "**Programming** is writing precise, step-by-step instructions that tell a computer what to do. A computer is extremely fast, but it follows instructions exactly, so they must be clear and complete.\n\nProgramming matters because software runs banking, healthcare, communication, science, and entertainment. It also trains you to break a big problem into small steps, test your ideas, and fix mistakes.\n\nThe smallest useful program:\n```python\nprint(\"Hello, world!\")\n```\nThis one instruction tells the computer to display a message.", "chips": ["What is a computer program?", "What is a programming language?", "What are the steps of program development?"]}, {"id": "program", "k": ["computer program$", "what is a program$", "define program$", "what does a program do", "what is a computer program"], "a": "A **computer program** is a set of instructions that a computer carries out in order. Most programs follow the same pattern: they take **input**, **process** it, and produce **output** (this is the IPO model).\n\nExample: a program that asks for your name and greets you takes your name as input, builds a greeting (process), and displays it (output).\n```python\nname = input(\"Enter your name: \")\nprint(\"Hello,\", name)\n```", "chips": ["Explain input, process, and output", "Explain this code step by step"]}, {"id": "language", "k": ["programming language", "what is python", "why python", "python language", "high-level", "machine code", "why use python", "about python"], "a": "A **programming language** is a set of words and rules for writing instructions a computer can run. Computers only understand machine code (ones and zeros), so languages let people write something readable that gets translated for the machine.\n\n- **Machine code**: raw binary the CPU runs directly.\n- **Assembly**: short codes for CPU operations.\n- **High-level languages** such as **Python**: close to everyday English.\n\nPython is popular for beginners because its syntax is short and readable, so you can focus on solving the problem instead of fighting punctuation.", "chips": ["What is Python syntax?", "Explain variables", "What is programming?"]}, {"id": "development", "k": ["program development", "life cycle", "lifecycle", "development process", "development stage", "stages of", "steps of program", "steps in program", "major steps", "steps involved", "problem identification", "problem analysis", "documentation and maintenance", "maintenance", "software development"], "a": "Program development has **seven stages**:\n\n1. **Problem identification**: decide exactly what needs solving and what success looks like.\n2. **Problem analysis**: work out the inputs, processing, outputs, and limits.\n3. **Algorithm design**: write the step-by-step solution, often as pseudocode.\n4. **Flowchart development**: draw the algorithm so the decisions are easy to follow.\n5. **Coding and implementation**: translate the algorithm into a language such as Python.\n6. **Testing and debugging**: run it with many inputs and fix what fails.\n7. **Documentation and maintenance**: explain the program for others, then keep it working and improving.\n\nThe stages loop: bugs found in testing send you back to coding, and maintenance can start a new cycle. See the life cycle diagram on this page for an interactive version.", "chips": ["What is an algorithm?", "What is a flowchart?", "How do I test and debug a program?"]}, {"id": "algorithm", "k": ["algorithm", "pseudocode", "step-by-step plan", "step by step plan"], "a": "An **algorithm** is a clear, ordered set of steps that solves a problem. It does not depend on any programming language. You can write it in plain words (**pseudocode**) or draw it as a flowchart.\n\nAlgorithm for \"is a number even or odd?\":\n1. Start.\n2. Input a number.\n3. If the number divided by 2 leaves remainder 0, display \"Even\".\n4. Otherwise, display \"Odd\".\n5. End.\n\nA good algorithm is **clear**, **ordered**, **finite** (it ends), and handles every case.", "chips": ["What is a flowchart?", "Explain Exercise 4: even or odd", "What is Python syntax?"]}, {"id": "flowchart", "k": ["flowchart", "flow chart", "flowchart symbol", "oval", "diamond", "parallelogram", "decision symbol", "flow line", "terminator"], "a": "A **flowchart** draws an algorithm as a diagram. Each shape has a meaning:\n\n- **Oval (terminator)**: Start or End.\n- **Parallelogram**: input or output, like `input()` and `print()`.\n- **Rectangle**: a process or calculation.\n- **Diamond**: a yes/no decision, with two exits. It matches `if` / `else`.\n- **Arrow**: the direction of flow.\n\nTry the interactive even/odd flowchart on this page: you can step through it and see which line of Python matches each symbol.", "chips": ["What is an algorithm?", "Explain conditional statements", "Explain Exercise 3: grade calculator"]}, {"id": "testing", "k": ["testing", "debugging", "debug", "bug", "test case", "test and debug", "how do i test", "how to test", "test a program", "test my", "edge case", "types of error", "kinds of error", "syntax error vs", "logic error", "runtime error"], "a": "**Testing** means running a program with chosen inputs and comparing the actual result with the expected one. Include normal cases and **edge cases** (zero, empty input, very large values).\n\n**Debugging** is finding why a test failed and fixing it. There are three kinds of errors:\n\n- **Syntax errors**: broken grammar, like a missing colon. Python refuses to run the code.\n- **Runtime errors**: the code starts but crashes, like dividing by zero.\n- **Logic errors**: the code runs but gives the wrong answer, like dividing by the wrong number.\n\nA good routine: reproduce the problem, find the faulty line (read the error message, add `print()` checks), fix it, then rerun every test. You can paste an error message or your code here and I will help.", "chips": ["What are common Python errors?", "Fix my code", "Explain NameError"]}, {"id": "ipo", "k": ["input process output", "input, process", "input-process", "ipo", "what is input", "what is output", "what is process", "what is processing", "processing"], "a": "Every program does three things, called the **IPO model**:\n\n- **Input**: data going in (typed by a user, read from a file, from a sensor).\n- **Process**: the work done with that data (calculations, comparisons, decisions).\n- **Output**: the result coming out (text on screen, a file, a sound).\n\nExample:\n```python\nname = input(\"Enter your name: \")   # input\nprint(\"Hello,\", name)               # process + output\n```\nThe program asks for a name (input), combines \"Hello,\" with it (process), and displays the greeting (output). In a calculator, input is the two numbers, process is the arithmetic, and output is the answer.", "chips": ["Explain input() and print()", "Explain Exercise 2: simple calculator", "Explain variables"]}, {"id": "variables", "k": ["variable", "assign", "assignment", "naming", "name a variable", "store a value", "store data", "remember a value"], "a": "A **variable** is a name that stores a value so your program can use it later. You create one by assigning with `=`:\n```python\nage = 20\nname = \"Maya\"\nprice = 4.99\n```\nReading `age = 20` as \"age is set to 20\" helps. You can change the value later: `age = 21`.\n\n**Naming rules and tips**\n- Start with a letter or underscore, then use letters, digits, and underscores.\n- No spaces, and you cannot use Python keywords such as `if` or `for`.\n- Names are case-sensitive: `Age` and `age` are different.\n- Use meaningful lowercase names like `total_price`.", "chips": ["Explain data types", "How do I convert types?", "What is the difference between = and ==?"]}, {"id": "datatypes", "k": ["data type", "datatype", "integer", "float$", "string", "boolean", "bool$", "int$", "str$", "type()", "what type", "decimal", "whole number", "true or false", "type of value"], "a": "Every value has a **data type** that decides what you can do with it.\n\n- **Integer (`int`)**: whole numbers like `42`, `-7`, `0`.\n- **Float (`float`)**: numbers with a decimal point like `3.14`.\n- **String (`str`)**: text in quotes like `\"Hello\"` or `'Python'`.\n- **Boolean (`bool`)**: `True` or `False` (capital first letter).\n\nUse `type()` to check:\n```python\nprint(type(20))        # int\nprint(type(4.99))      # float\nprint(type(\"Maya\"))    # str\nprint(type(True))      # bool\n```\nQuotes matter: `42` is an int, but `\"42\"` is a string. That is why `\"5\" + \"3\"` gives `\"53\"` while `5 + 3` gives `8`.", "chips": ["How do I convert types?", "Explain variables", "Explain arithmetic operators"]}, {"id": "conversion", "k": ["convert", "conversion", "int(", "float(", "str(", "casting", "type conversion", "typecast", "change type"], "a": "**Type conversion** changes a value from one type to another:\n\n- `int(\"5\")` turns text into a whole number.\n- `float(\"2.5\")` turns text into a decimal.\n- `str(8)` turns a number into text.\n\nThis matters because `input()` always returns text:\n```python\nage = int(input(\"Your age: \"))\nprint(\"Next year you will be\", age + 1)\n```\nWithout `int()`, `age + 1` would raise a `TypeError`. If the user types something that is not a number, such as `abc`, `int()` raises a `ValueError`.", "chips": ["Explain input() and print()", "Explain TypeError", "Explain ValueError"]}, {"id": "syntax", "k": ["python syntax", "what is syntax", "syntax", "indent", "indentation", "colon", "case sensitive", "case-sensitive", "comment", "quotes", "parenthes", "how to write python", "rules of python", "python rules", "code style"], "a": "**Python syntax** is the set of rules for writing valid code. The key ones:\n\n- **Indentation** shows which lines belong together. Use four spaces inside `if`, `for`, `while`, and `def` blocks.\n- **Colons**: lines that start a block (`if`, `elif`, `else`, `for`, `while`, `def`) end with `:`.\n- **Quotes** must match: `\"Hello\"` or `'Hello'`, not `\"Hello'`.\n- **Parentheses** must be closed, and functions are called with them: `print(\"Hi\")`.\n- **Case matters**: `print` works, `Print` does not; `True` works, `true` does not.\n- **Comments** start with `#` and are ignored by Python.\n```python\n# a comment\nif age >= 18:\n    print(\"Adult\")\n```", "chips": ["What is a SyntaxError?", "What is an IndentationError?", "Explain conditional statements"]}, {"id": "arithmetic", "k": ["arithmetic", "operator", "modulo", "remainder", "floor division", "exponent", "power", "precedence", "plus minus", "math in python", "calculate"], "a": "**Arithmetic operators** do math:\n\n- `+` add, `-` subtract, `*` multiply\n- `/` divide (always gives a float: `7 / 2` is `3.5`)\n- `//` floor divide (drops the decimal: `7 // 2` is `3`)\n- `%` remainder (`7 % 2` is `1`)\n- `**` power (`7 ** 2` is `49`)\n```python\na = 17\nb = 5\nprint(a / b)    # 3.4\nprint(a // b)   # 3\nprint(a % b)    # 2\n```\nPython follows normal math order: powers, then multiplication/division, then addition/subtraction. Use parentheses to be clear. The `%` operator is how you test for even numbers: `n % 2 == 0`.", "chips": ["Explain comparison and logical operators", "Explain Exercise 4: even or odd", "Explain data types"]}, {"id": "comparison", "k": ["comparison", "logical operator", "logic operator", "and or not", "==", "!=", "boolean operator", "equal to", "greater than", "less than", "compare values", "what is the difference between = and"], "a": "**Comparison operators** compare two values and give `True` or `False`: `==` (equal), `!=` (not equal), `>`, `<`, `>=`, `<=`.\n\n**Logical operators** combine conditions:\n- `and`: True only if both sides are True.\n- `or`: True if at least one side is True.\n- `not`: reverses True and False.\n```python\nage = 20\nhas_id = True\nprint(age >= 18 and has_id)   # True\nprint(not has_id)             # False\n```\nCommon mistake: `=` **stores** a value, while `==` **asks** whether two values are equal. Writing `if x = 5:` is an error; write `if x == 5:`.", "chips": ["Explain conditional statements", "Explain SyntaxError", "Explain arithmetic operators"]}, {"id": "conditionals", "k": ["conditional", "if statement", "if else", "elif", "else if", "decision", "if$", "else$", "branch", "selection"], "a": "**Conditional statements** let a program make decisions. Python checks conditions from top to bottom and runs only the **first** block whose condition is True.\n\n- `if`: the first condition.\n- `elif`: \"else if\", checked only when earlier conditions were False. You can have many.\n- `else`: the fallback when nothing above was True. It has no condition.\n```python\nscore = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"Needs improvement\")\n```\nThis prints `B`. Remember the colon after each condition and the indented block below it.", "chips": ["Explain loops", "Explain Exercise 3: grade calculator", "Explain comparison operators"]}, {"id": "loops", "k": ["loop", "for loop", "while loop", "range", "iterate", "iteration", "repeat", "break$", "continue$", "infinite"], "a": "A **loop** repeats code so you do not have to write it many times.\n\n**`for` loop**: use it when you know how many times to repeat, or to go through items.\n```python\nfor i in range(1, 6):\n    print(i)        # 1 2 3 4 5\n```\n`range(1, 6)` gives 1 to 5: the start is included, the stop is not.\n\n**`while` loop**: repeats as long as a condition is True.\n```python\ncount = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint(\"Liftoff!\")\n```\nSomething inside a `while` loop must eventually make the condition False, or it runs forever (an infinite loop). `break` exits a loop early, and `continue` skips to the next pass.", "chips": ["Explain Exercise 5: multiplication table", "Explain functions", "Why is my loop never ending?"]}, {"id": "functions", "k": ["function", "def$", "define a function", "return", "parameter", "argument", "call a function", "reusable"], "a": "A **function** is a named, reusable block of code.\n\n- **Defining**: use `def`, a name, parentheses, and a colon. The indented lines are the body.\n- **Calling**: write the name with parentheses, like `greet(\"Maya\")`. Defining does not run it; calling does.\n- **Parameters** are the inputs a function expects. The values you pass in are **arguments**.\n- **`return`** sends a result back to the caller.\n```python\ndef add(a, b):\n    return a + b\n\nprint(add(3, 4))   # 7\n```\n`print()` shows a value on screen, but `return` hands the value back so the program can keep using it. A parameter can have a default: `def area(w, h=1):`.", "chips": ["Explain input() and print()", "Explain loops", "Explain this code step by step"]}, {"id": "inputprint", "k": ["input()", "print()", "input$", "print$", "f-string", "fstring", "format string", "sep=", "end=", "user input", "display output", "show output"], "a": "**`input()`** pauses the program, shows a prompt, and returns what the user types, **always as text**. Convert it with `int()` or `float()` for math.\n\n**`print()`** displays values, with one space between items by default. You can change that:\n```python\nname = input(\"Your name: \")\nage = int(input(\"Your age: \"))\n\nprint(\"Hello,\", name)                 # Hello, Ada\nprint(\"Name\", \"Age\", sep=\" | \")       # Name | Age\nprint(\"Loading\", end=\"...\")           # no new line\nprint(f\"{name} is {age} years old\")   # f-string\n```\nAn **f-string** starts with `f` and fills in `{variables}`. These two functions are the input and output stages of the IPO model.", "chips": ["How do I convert types?", "Explain input, process, and output", "Explain Exercise 1: greeting"]}, {"id": "lists", "k": ["list$", "lists", "array", "append", "indexing", "index$"], "a": "A **list** stores several values in one variable, in order. Items are counted from **0**.\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])        # apple\nfruits.append(\"kiwi\")   # add to the end\nprint(len(fruits))      # 4\n\nfor fruit in fruits:\n    print(fruit)\n```\nAsking for an index that does not exist, like `fruits[10]`, raises an `IndexError`.", "chips": ["Explain loops", "Explain IndexError"]}, {"id": "exercise", "k": ["exercise", "practice problem", "practice", "homework", "assignment"], "a": "The site has six exercises. Pick one and I will explain how to approach it:\n\n1. **Personalized greeting**: input, string join, output.\n2. **Simple calculator**: two numbers, four results, divide by zero.\n3. **Student grade calculator**: if / elif / else.\n4. **Even or odd**: the `%` operator and a decision.\n5. **Multiplication table**: a `for` loop.\n6. **Sum of 1 to N** (challenge): a loop with a running total.\n\nA good method for any exercise: (1) restate the problem, (2) list the input, process, and output, (3) write pseudocode, (4) code it, (5) test with normal and edge-case inputs.", "chips": ["Explain Exercise 1: greeting", "Explain Exercise 3: grade calculator", "Explain Exercise 5: multiplication table"]}, {"id": "ex1", "k": ["exercise 1", "exercise one", "greeting exercise", "personalized greeting", "personalised greeting"], "a": "**Exercise 1: Personalized Greeting**\n\nPlan:\n1. **Input**: ask for the name with `input()` and store it in a variable.\n2. **Process**: join `\"Hello, \"`, the name, and `\"!\"`.\n3. **Output**: display the result with `print()`.\n\nHints: join text with `+`, as in `\"Hello, \" + name + \"!\"`. If you write `print(\"Hello,\", name, \"!\")`, Python puts a space before the exclamation mark, so the checker will say the output is different. Test with a name that contains a space, like `Sam Lee`.", "chips": ["Explain input() and print()", "Explain Exercise 2: simple calculator"]}, {"id": "ex2", "k": ["exercise 2", "exercise two", "simple calculator", "calculator exercise", "calculator"], "a": "**Exercise 2: Simple Calculator**\n\nPlan:\n1. **Input**: read two numbers and convert each with `float(input(...))`.\n2. **Process**: compute the sum, difference, product, and quotient.\n3. **Output**: print four labelled lines (`Sum:`, `Difference:`, `Product:`, `Quotient:`).\n\nWatch out for division by zero. Before dividing, use an `if`: when the second number is 0, print `Quotient: undefined` instead of dividing. Test with `5` and `0` to make sure the program does not crash.", "chips": ["Explain ZeroDivisionError", "Explain conditional statements", "Explain Exercise 3: grade calculator"]}, {"id": "ex3", "k": ["exercise 3", "exercise three", "grade calculator", "letter grade", "student grade"], "a": "**Exercise 3: Student Grade Calculator**\n\nPlan:\n1. **Input**: read the score with `int(input(...))`.\n2. **Process**: choose a letter with `if` / `elif` / `else`.\n3. **Output**: print `Grade: X`.\n\nHints: first check the invalid range (`score < 0 or score > 100`) and print `Invalid score`. Then test from the top: `>= 90` for A, `>= 80` for B, `>= 70` for C, `>= 60` for D, and `else` for F. Because Python stops at the first true condition, the order matters. Test the boundaries: 90, 89, 60, 59, 0, and 105.", "chips": ["Explain conditional statements", "Explain Exercise 4: even or odd"]}, {"id": "ex4", "k": ["exercise 4", "exercise four", "even or odd", "even odd", "even number", "odd number"], "a": "**Exercise 4: Even or Odd**\n\nPlan:\n1. **Input**: read an integer with `int(input(...))`.\n2. **Process**: an even number has remainder 0 when divided by 2, so test `number % 2 == 0`.\n3. **Output**: print `NUMBER is even` or `NUMBER is odd`.\n\nHints: use `if` / `else`. Print with `print(number, \"is even\")`. This works for zero (even) and negative numbers too: `-3 % 2` is `1` in Python, so `-3` is odd. The interactive flowchart on this page shows exactly this logic.", "chips": ["What is a flowchart?", "Explain arithmetic operators", "Explain Exercise 5: multiplication table"]}, {"id": "ex5", "k": ["exercise 5", "exercise five", "multiplication table", "times table"], "a": "**Exercise 5: Multiplication Table**\n\nPlan:\n1. **Input**: read the number `n` with `int(input(...))`.\n2. **Process**: repeat for `i` from 1 to 10 and compute `n * i`.\n3. **Output**: print one line per pass, like `7 x 3 = 21`.\n\nHints: `for i in range(1, 11):` gives 1 through 10, because the stop value is not included. Inside the loop use `print(n, \"x\", i, \"=\", n * i)`. Do not write ten separate print lines; the loop does the repeating for you.", "chips": ["Explain loops", "Explain Exercise 6: sum of 1 to N"]}, {"id": "ex6", "k": ["exercise 6", "exercise six", "sum of 1", "sum 1 to n", "sum from 1", "running total"], "a": "**Exercise 6 (Challenge): Sum of 1 to N**\n\nPlan:\n1. **Input**: read `n` with `int(input(...))`.\n2. **Process**: keep a running total. Start with `total = 0`, then for each `i` from 1 to `n`, add `i` to `total`.\n3. **Output**: print `Sum of 1 to N is TOTAL` once, **after** the loop ends.\n\nHints: use `range(1, n + 1)` so that `n` is included. A common mistake is printing inside the loop, which shows many lines instead of one. Check your answer: for `n = 4` the total is `1 + 2 + 3 + 4 = 10`.", "chips": ["Explain loops", "Explain Exercise 1: greeting"]}, {"id": "siteHelp", "k": ["how do i use", "editor", "run code", "run my code", "quiz", "this website", "this site", "where can i", "video"], "a": "Here is where to find things on this page:\n\n- **Code editor**: write and run real Python. Use the Program input box for `input()` answers.\n- **Python basics**: lessons with runnable examples. Use \"Open in editor\" to experiment.\n- **Exercises**: six practice problems with a checker.\n- **Flowcharts**: step through the even/odd and grade flowcharts.\n- **Videos**: short lessons with \"What I Learned\" notes.\n- **Quiz**: 12 questions with instant feedback.\n\nAsk me about any concept, paste code for a line-by-line explanation, or paste an error message for help fixing it.", "chips": ["What is programming?", "Explain this code step by step", "What are common Python errors?"]}, {"id": "errors", "k": ["common error", "common mistake", "error message", "exception", "traceback", "why error", "not working", "doesn't work", "doesnt work", "fix my code", "my code", "python error"], "a": "Here are the most common beginner errors and the usual fix:\n\n- **SyntaxError**: broken grammar. Check colons, quotes, and parentheses.\n- **IndentationError**: lines not lined up. Use four spaces inside blocks.\n- **NameError**: a name was never defined or has a typo.\n- **TypeError**: mixing types, often text from `input()` used as a number.\n- **ValueError**: the right type but a wrong value, like `int(\"abc\")`.\n- **ZeroDivisionError**: dividing by zero. Check the divisor first.\n- **IndexError**: a list position that does not exist.\n- **Logic error**: no error message, but the wrong answer. Print variables to see what is happening.\n\nPaste your code (or the error message) and I will run it and explain what went wrong.", "chips": ["Explain NameError", "Explain TypeError", "Explain SyntaxError"]}, {"id": "about", "short": true, "k": ["what can you do", "who are you", "help$", "what do you know", "can you help", "what are you"], "a": "I am the Python tutor for this site. I can:\n\n- Explain programming concepts, variables, data types, and input, process, output\n- Explain Python syntax, conditionals, loops, and functions\n- Walk through a Python program **step by step** (paste your code)\n- Run your code and help you **find and fix errors** (paste the code or the error message)\n- Explain the six programming exercises\n\nTry one of the buttons below, or type your own question.", "chips": ["What is programming?", "Explain this code step by step", "What are common Python errors?"]}, {"id": "thanks", "short": true, "k": ["thanks", "thank you", "thx", "great$", "awesome", "got it", "cool$"], "a": "You are welcome! Ask me anything else about Python, or paste some code and I will explain it.", "chips": ["Explain loops", "Explain functions", "What are common Python errors?"]}, {"id": "hello", "short": true, "k": ["hi$", "hello", "hey$", "good morning", "good afternoon", "howdy", "yo$"], "a": "Hi! I am your Python tutor. Ask me about variables, loops, functions, and more, paste code to have it explained line by line, or paste an error message and I will help you fix it.", "chips": ["What is programming?", "Explain variables", "What are common Python errors?"]}];
+  var ERR={"SyntaxError": ["Python could not understand the code because it breaks the grammar rules. Python usually will not run any of the program.", ["Check that lines starting `if`, `elif`, `else`, `for`, `while`, and `def` end with a colon `:`.", "Check that every quote, bracket, and parenthesis has a matching partner.", "In Python 3, `print` needs parentheses: `print(\"Hi\")`.", "Look at the line Python points to, and also the line just above it."], "if x > 5\n    print(x)", "if x > 5:\n    print(x)"], "IndentationError": ["Python uses spaces at the start of a line to know which lines belong together, and the spacing is wrong here.", ["Indent the body of every `if`, `for`, `while`, and `def` by four spaces.", "Keep lines in the same block lined up exactly.", "Do not mix tabs and spaces."], "if x > 5:\nprint(x)", "if x > 5:\n    print(x)"], "TabError": ["The code mixes tabs and spaces for indentation.", ["Use four spaces everywhere and avoid the Tab character, or convert tabs to spaces in your editor."], "", ""], "NameError": ["You used a name that Python does not know yet. It was never assigned, it is misspelled, or it has the wrong capitalization.", ["Check the spelling and capitalization (`Name` and `name` are different).", "Make sure the variable is assigned **before** the line that uses it.", "If you meant text, put it in quotes: `\"hello\"`, not `hello`."], "print(totl)", "total = 5\nprint(total)"], "TypeError": ["An operation was used on the wrong kind of value, such as adding text to a number.", ["`input()` returns text. Convert it first with `int()` or `float()`.", "To join text and numbers, convert with `str()` or use an f-string.", "Check you are calling functions with the right number of arguments."], "age = input(\"Age: \")\nprint(age + 1)", "age = int(input(\"Age: \"))\nprint(age + 1)"], "ValueError": ["The value has the right type but cannot be used the way you asked, such as `int(\"abc\")`.", ["Make sure the text really looks like a number before converting it.", "If the user typed `2.5`, use `float()` instead of `int()`.", "Remove spaces or symbols such as `$` from the text."], "n = int(\"abc\")", "n = int(\"42\")"], "ZeroDivisionError": ["You divided a number by zero, which is not allowed.", ["Check the divisor before dividing.", "Handle the zero case with an `if` statement."], "print(10 / 0)", "b = 0\nif b != 0:\n    print(10 / b)\nelse:\n    print(\"undefined\")"], "IndexError": ["You asked for a list position that does not exist. Positions start at 0, so a list with 3 items has positions 0, 1, 2.", ["Check the list length with `len()`.", "Remember the last position is `len(list) - 1`."], "items = [1, 2, 3]\nprint(items[3])", "items = [1, 2, 3]\nprint(items[2])"], "KeyError": ["You looked up a dictionary key that is not there.", ["Check the spelling of the key.", "Use `d.get(\"key\")` to avoid the error."], "", ""], "AttributeError": ["You used a method or property that this type of value does not have.", ["Check the spelling of the method name.", "Check what type the variable really holds with `type()`."], "", ""], "UnboundLocalError": ["A variable inside a function was used before it was given a value.", ["Assign the variable before using it, or pass it into the function as a parameter."], "", ""], "EOFError": ["The program called `input()` but there was no answer left to read.", ["In the editor, type each answer on its own line in the Program input box, one line per `input()` call."], "", ""], "RecursionError": ["A function kept calling itself without stopping.", ["Add a stopping condition (a base case) that returns without calling the function again."], "", ""]};
+  var ERRX=[["can only concatenate str \\(not \\\"int\\\"\\) to str", "You are joining text and a number with `+`. Convert the number with `str(number)`, use an f-string, or use commas in `print()`."], ["unsupported operand type\\(s\\) for [^:]+: 'int' and 'str'|unsupported operand type\\(s\\) for [^:]+: 'str' and 'int'", "One side is text and the other is a number. If the text came from `input()`, wrap it in `int()` or `float()`."], ["can't multiply sequence by non-int", "A string was multiplied by a decimal. `input()` returns text, so convert it with `float()` first."], ["'int' object is not callable|'str' object is not callable", "You used a variable name like a function. A variable probably shares its name with a built-in such as `sum` or `print`. Rename the variable."], ["takes \\d+ positional arguments? but \\d+ (was|were) given", "The function was called with the wrong number of arguments. Compare the call with the parameters in `def`."], ["not subscriptable", "You used `[ ]` on a value that is not a list, string, or dictionary."], ["invalid literal for int\\(\\)", "The text is not a whole number. `int()` cannot convert text such as `abc` or `2.5`."], ["could not convert string to float", "The text is not a number. Check what the user typed, including empty input."], ["expected ':'", "A line that starts a block is missing its colon at the end."], ["was never closed", "A parenthesis or bracket was opened but not closed. Count your `(` and `)`."], ["unterminated string literal|unterminated triple", "A string is missing its closing quote."], ["Missing parentheses in call to 'print'", "In Python 3, write `print(\"text\")` with parentheses."], ["expected an indented block", "The line after a colon must be indented by four spaces."], ["unexpected indent", "A line is indented but should not be. Remove the extra spaces at the start."], ["unindent does not match", "The spacing of this line does not match any earlier block. Line it up with the block it belongs to."], ["invalid syntax", "Python found something it did not expect. Check the marked line and the line above it for a missing colon, quote, or bracket."], ["list index out of range", "The index is bigger than the last position. A list of 3 items ends at position 2."], ["division by zero", "The divisor was 0 when this line ran. Check it before dividing."]];
+  var SYS="You are a friendly Python tutor on a student website about program development. Help beginners understand: programming concepts, variables and data types, input/process/output, Python syntax, conditionals, loops, functions, input() and print(), algorithms and flowcharts, common Python errors, and step-by-step explanations of simple programs. Use simple language. Keep answers under 200 words. Put code in ```python blocks. For the site's programming exercises, explain the approach and give hints rather than the full solution. If asked about something unrelated to programming, politely steer back to Python.";
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function rx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+  var CODES=[];
+
+  /* ---------- tiny markdown renderer ---------- */
+  function md(text){
+    var codes=[];
+    text=String(text).replace(/```[a-zA-Z]*\n?([\s\S]*?)```/g,function(m,c){codes.push(c.replace(/\n$/,""));return "\n\n\u0000"+(codes.length-1)+"\u0000\n\n"});
+    text=esc(text).replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>");
+    var out=text.split(/\n\s*\n/).map(function(b){
+      b=b.replace(/^\n+|\n+$/g,"");if(!b)return"";
+      var ls=b.split("\n");
+      if(ls.every(function(l){return /^\s*[-\u2022] /.test(l)}))return"<ul>"+ls.map(function(l){return"<li>"+l.replace(/^\s*[-\u2022] /,"")+"</li>"}).join("")+"</ul>";
+      if(ls.every(function(l){return /^\s*\d+[.)] /.test(l)}))return"<ol>"+ls.map(function(l){return"<li>"+l.replace(/^\s*\d+[.)] /,"")+"</li>"}).join("")+"</ol>";
+      return"<p>"+ls.join("<br>")+"</p>";
+    }).join("");
+    return out.replace(/<p>\u0000(\d+)\u0000<\/p>/g,function(m,i){
+      var gi=CODES.push(codes[+i])-1;
+      return'<div class="cb"><pre>'+esc(codes[+i])+'</pre><button type="button" class="cbbtn" data-c="'+gi+'">Open in editor</button></div>';
+    });
+  }
+
+  /* ---------- running code through the shared Python runtime ---------- */
+  function runPy(code,answers){
+    return new Promise(function(res){
+      if(!window.pyRunSnippet){res({out:"",err:"Python is not available right now."});return}
+      window.pyRunSnippet(code,answers||[],res);
+    });
+  }
+  function sampleAnswers(code){
+    var a=[],re=/(?:(int|float)\s*\(\s*)?input\s*\(/g,m;
+    while((m=re.exec(code)))a.push(m[1]==="int"?"5":m[1]==="float"?"2.5":"Sam");
+    return a.concat(a,a);
+  }
+  function lastLine(err){var l=String(err).trim().split("\n");return l[l.length-1]||""}
+  function errLineNo(err){var m,n=null,re=/File "<program>", line (\d+)/g;while((m=re.exec(err)))n=+m[1];return n}
+
+  /* ---------- error explanation ---------- */
+  function explainError(type,msg,lineNo,code){
+    var e=ERR[type],h="**"+type+"**"+(msg?": `"+msg+"`":"")+"\n\n";
+    if(lineNo&&code){var L=code.split("\n")[lineNo-1];if(L!==undefined)h+="Python points to **line "+lineNo+"**: `"+L.trim()+"`\n\n"}
+    if(!e){return h+"I do not have a specific note for this error, but the message names the problem. Read the last line of the error, find the line number it mentions, and check that line and the one above it."}
+    h+=e[0]+"\n\n";
+    for(var i=0;i<ERRX.length;i++){if(new RegExp(ERRX[i][0]).test(msg||"")){h+="**What this message means:** "+ERRX[i][1]+"\n\n";break}}
+    h+="**How to fix it**\n"+e[1].map(function(x){return"- "+x}).join("\n");
+    if(e[2])h+="\n\nExample:\n```python\n# broken\n"+e[2]+"\n\n# fixed\n"+e[3]+"\n```";
+    return h;
+  }
+
+  /* ---------- static lint for common mistakes ---------- */
+  function lint(code){
+    var L=code.split("\n"),out=[],prev=null,inVars={},i,s,ind,t;
+    function strip(x){return x.replace(/"[^"]*"|'[^']*'/g,'""').replace(/#.*$/,"")}
+    for(i=0;i<L.length;i++){
+      s=L[i];t=strip(s).trim();if(!t||/^\s*#/.test(s))continue;
+      ind=s.match(/^[ \t]*/)[0];
+      if(/ \t|\t /.test(ind))out.push("Line "+(i+1)+": mixes tabs and spaces in the indentation.");
+      if(/^(if|elif|else|for|while|def|class|try|except|finally|with)\b/.test(t)&&!/:$/.test(t)&&!/[(,\\\[{]$/.test(t))out.push("Line "+(i+1)+": `"+s.trim()+"` should end with a colon `:`.");
+      var c=t.match(/^(?:if|elif|while)\s+(.*?):?$/);
+      if(c&&/(^|[^=!<>])=([^=]|$)/.test(c[1]))out.push("Line "+(i+1)+": use `==` to compare values. A single `=` assigns.");
+      if(/^print\s+[^(\s=]/.test(t))out.push("Line "+(i+1)+": in Python 3, `print` needs parentheses, like `print(\"text\")`.");
+      if(/\bPrint\(|\bInput\(/.test(t))out.push("Line "+(i+1)+": Python is case-sensitive. Use lowercase `print` and `input`.");
+      if(/\b(true|false)\b/.test(t)&&!/\bTrue\b|\bFalse\b/.test(t))out.push("Line "+(i+1)+": Boolean values are `True` and `False` with a capital letter.");
+      if(((s.replace(/\\"/g,"").match(/"/g)||[]).length%2===1&&!/"""/.test(s))||((s.replace(/\\'/g,"").match(/'/g)||[]).length%2===1&&!/'''/.test(s)&&!/"[^"]*'[^"]*"/.test(s)))out.push("Line "+(i+1)+": a quote mark is not closed.");
+      if(prev!==null&&/:$/.test(prev.t)&&ind.length<=prev.ind.length&&!/^(elif|else|except|finally)\b/.test(t)&&!/^(def|class)\b/.test(prev.t.slice(0,0)))out.push("Line "+(i+1)+": expected an indented block after the colon on line "+prev.n+".");
+      var a=t.match(/^(\w+)\s*=\s*input\s*\(/);if(a)inVars[a[1]]=true;
+      for(var v in inVars){
+        if(new RegExp("\\b"+v+"\\b\\s*[-*/%]\\s*[\\w(]|[\\w)]\\s*[-*/%]\\s*\\b"+v+"\\b|\\b"+v+"\\b\\s*[<>]=?\\s*\\d|\\b"+v+"\\b\\s*\\+\\s*\\d|\\d\\s*\\+\\s*\\b"+v+"\\b").test(t)&&!/=\s*input/.test(t))
+          {out.push("Line "+(i+1)+": `"+v+"` holds text from `input()`. Wrap it with `int()` or `float()` before doing math or number comparisons.");delete inVars[v]}
+      }
+      prev={t:t,ind:ind,n:i+1};
+    }
+    var all=code.replace(/"[^"\n]*"|'[^'\n]*'/g,"").replace(/#.*$/gm,"");
+    [["(",")"],["[","]"],["{","}"]].forEach(function(p){
+      var o=all.split(p[0]).length-1,c2=all.split(p[1]).length-1;
+      if(o!==c2)out.push("Brackets do not balance: "+o+" `"+p[0]+"` but "+c2+" `"+p[1]+"`.");
+    });
+    return out.filter(function(x,k){return out.indexOf(x)===k}).slice(0,6);
+  }
+
+  /* ---------- step-by-step code explainer ---------- */
+  function litType(r){
+    r=r.trim();
+    if(/^f["']/.test(r))return"formatted text (an f-string)";
+    if(/^["'].*["']$/.test(r))return"text (a string)";
+    if(/^-?\d+$/.test(r))return"a whole number (int)";
+    if(/^-?\d*\.\d+$/.test(r))return"a decimal number (float)";
+    if(/^(True|False)$/.test(r))return"a Boolean";
+    if(/^\[.*\]$/.test(r))return"a list";
+    return null;
+  }
+  function explainCode(code){
+    var L=code.split("\n"),steps=[],ctx={defs:{},vars:{}},ins=[],procs=0,outs=0,i,raw,l,m;
+    for(i=0;i<L.length;i++){
+      raw=L[i];l=raw.trim();if(!l)continue;
+      var e=null,pre="Line "+(i+1)+": `"+l+"`: ";
+      if(/^#/.test(l))e="A comment. Python ignores it; it explains the code to people.";
+      else if((m=l.match(/^import\s+([\w.]+)/)))e="Loads the `"+m[1]+"` module so the program can use its tools.";
+      else if((m=l.match(/^from\s+([\w.]+)\s+import\s+(.+)/)))e="Loads `"+m[2]+"` from the `"+m[1]+"` module.";
+      else if((m=l.match(/^def\s+(\w+)\s*\((.*)\)\s*:/))){
+        ctx.defs[m[1]]=1;var ps=m[2].split(",").map(function(x){return x.trim()}).filter(Boolean);
+        e="Defines a function named `"+m[1]+"`"+(ps.length?" with parameter"+(ps.length>1?"s":"")+" "+ps.map(function(p){return"`"+p+"`"}).join(", "):" with no parameters")+". The indented lines below only run when the function is called.";procs++;
+      }
+      else if((m=l.match(/^return\b\s*(.*)$/)))e=m[1]?"Sends the value of `"+m[1]+"` back to the code that called the function.":"Ends the function without sending a value back.";
+      else if((m=l.match(/^(\w+)\s*=\s*(int|float)\s*\(\s*input\s*\((.*)\)\s*\)\s*$/))){
+        e="**Input.** Shows the prompt and waits for the user, converts the typed text to "+(m[2]==="int"?"a whole number":"a decimal number")+", and stores it in `"+m[1]+"`.";ins.push(m[1]);ctx.vars[m[1]]=1;
+      }
+      else if((m=l.match(/^(\w+)\s*=\s*input\s*\((.*)\)\s*$/))){
+        e="**Input.** Shows the prompt and waits. What the user types is stored as **text** in `"+m[1]+"`. It stays text, even if the user types digits.";ins.push(m[1]);ctx.vars[m[1]]=1;
+      }
+      else if((m=l.match(/^(\w+)\s*([+\-*\/%]|\/\/|\*\*)=\s*(.+)$/))){
+        e="Updates `"+m[1]+"` by applying `"+m[2]+"` with `"+m[3]+"`, and stores the new value back in `"+m[1]+"`.";procs++;
+      }
+      else if((m=l.match(/^(\w+)\s*=\s*(.+)$/))&&!/^=/.test(m[2])){
+        var lt=litType(m[2]),re_=ctx.vars[m[1]];
+        if(lt)e=(re_?"Gives `"+m[1]+"` the new value ":"Creates a variable `"+m[1]+"` and stores ")+"`"+m[2].trim()+"`, which is "+lt+".";
+        else{e=(re_?"Updates `"+m[1]+"`":"Creates `"+m[1]+"`")+" with the result of `"+m[2].trim()+"`.";if(/[-+*\/%]/.test(m[2])||/\(/.test(m[2]))procs++}
+        ctx.vars[m[1]]=1;
+      }
+      else if((m=l.match(/^print\s*\((.*)\)\s*$/))){
+        outs++;e="**Output.** Displays "+(m[1].trim()===""?"a blank line":/^f["']/.test(m[1].trim())?"a message with the variable values filled in":/,/.test(m[1].replace(/"[^"]*"|'[^']*'/g,""))?"the items, separated by spaces":/^["']/.test(m[1].trim())&&/["']$/.test(m[1].trim())?"the text "+m[1].trim():"the value of `"+m[1].trim()+"`")+" on the screen.";
+      }
+      else if((m=l.match(/^if\s+(.+):$/))){e="**Decision.** Checks whether `"+m[1]+"` is True. If it is, the indented lines below run.";procs++}
+      else if((m=l.match(/^elif\s+(.+):$/))){e="Only checked if the earlier conditions were False. If `"+m[1]+"` is True, the indented lines below run.";procs++}
+      else if(/^else\s*:$/.test(l))e="Runs when none of the conditions above were True.";
+      else if((m=l.match(/^for\s+(\w+)\s+in\s+range\s*\((.*)\)\s*:$/))){
+        var a=m[2].split(",").map(function(x){return x.trim()}),n=a.map(Number),txt;
+        if(a.length===1)txt=(n[0]===n[0]?"`"+m[1]+"` counts from 0 up to "+(n[0]-1)+" ("+n[0]+" times)":"`"+m[1]+"` counts from 0 up to one less than `"+a[0]+"`");
+        else if(a.length===2)txt="`"+m[1]+"` counts from "+a[0]+" up to one less than "+a[1]+(n[0]===n[0]&&n[1]===n[1]?" ("+Math.max(0,n[1]-n[0])+" times)":"");
+        else txt="`"+m[1]+"` counts from "+a[0]+" up to one less than "+a[1]+", in steps of "+a[2];
+        e="**Loop.** A `for` loop: "+txt+". The indented lines below repeat once for each value.";procs++;
+      }
+      else if((m=l.match(/^for\s+(\w+)\s+in\s+(.+):$/))){e="**Loop.** Repeats once for each item in `"+m[2]+"`. In each pass `"+m[1]+"` holds the current item.";procs++}
+      else if((m=l.match(/^while\s+(.+):$/))){e="**Loop.** Repeats the indented lines below as long as `"+m[1]+"` is True. Something inside must change so it eventually becomes False.";procs++}
+      else if(l==="break")e="Exits the loop immediately.";
+      else if(l==="continue")e="Skips the rest of this pass and jumps to the next one.";
+      else if(l==="pass")e="Does nothing. It is a placeholder.";
+      else if((m=l.match(/^([A-Za-z_][\w.]*)\s*\(.*\)\s*$/)))e=ctx.defs[m[1]]?"Calls your function `"+m[1]+"`, which runs the lines in its definition.":"Calls `"+m[1]+"`.";
+      else e="Runs this statement.";
+      steps.push(pre+e);
+    }
+    var ipo="**Input, process, output view:**\n- **Input:** "+(ins.length?"the user types a value for "+ins.map(function(v){return"`"+v+"`"}).join(", "):"none (the program does not ask the user for anything)")+"\n- **Process:** "+(procs?"calculations, decisions, or repetition on the data":"little or no processing")+"\n- **Output:** "+(outs?"it displays "+outs+" message"+(outs>1?"s":"")+" with `print()`":"it does not print anything");
+    return{steps:steps,ipo:ipo};
+  }
+
+  /* ---------- handling pasted code ---------- */
+  function extractCode(t){
+    var f=t.match(/```[a-zA-Z]*\n?([\s\S]*?)```/);if(f)return f[1].replace(/\n$/,"");
+    var lines=t.split("\n");
+    function isCode(x){return /^\s*(print\s*\(|[A-Za-z_]\w*\s*([+\-*\/]?=)\s*\S|def\s+\w+|for\s+.+:\s*$|if\s+.+:\s*$|elif\s+.+:\s*$|else\s*:\s*$|while\s+.+:\s*$|return\b|import\s+\w+|#)/.test(x)||/^\s+\S/.test(x)}
+    while(lines.length&&(!lines[0].trim()||!isCode(lines[0])))lines.shift();
+    while(lines.length&&(!lines[lines.length-1].trim()||!isCode(lines[lines.length-1])))lines.pop();
+    if(!lines.length)return null;
+    var ne=lines.filter(function(x){return x.trim()}),codey=ne.filter(isCode).length;
+    var question=/\b(what|why|how|explain|can you|could you|tell me|difference)\b|\?/i.test(t);
+    if(ne.length>=2&&codey/ne.length>=0.5)return lines.join("\n");
+    if(ne.length===1&&!question&&t.trim().split("\n").length===1)return lines.join("\n").trim();
+    return null;
+  }
+  function hasErrorText(t){return /Traceback \(most recent call last\)|\b[A-Z][A-Za-z]*(?:Error|Exception)\b/.test(t)}
+  function parseErr(t){
+    var m=t.match(/\b([A-Z][A-Za-z]*(?:Error|Exception))\b(?::\s*([^\n]*))?/g),last=m&&m[m.length-1];
+    if(!last)return null;var p=last.match(/^([A-Za-z]+)(?::\s*(.*))?$/);return{type:p[1],msg:(p[2]||"").trim()};
+  }
+
+  async function handleCode(code,text){
+    if(code.length>4000)return{md:"That is a lot of code. Please paste a shorter piece (under about 80 lines) so I can walk through it.",chips:[]};
+    var wantFix=/\b(fix|error|bug|wrong|broken|crash|problem|not working|doesn.?t work|why)\b/i.test(text),hasIn=/\binput\s*\(/.test(code);
+    var ans=hasIn?sampleAnswers(code):[],res=await runPy(code,ans),ex=explainCode(code),h="",lt=lint(code),shown=0;
+    var ranNote=hasIn?" (I used sample answers for `input()`: "+sampleAnswers(code).slice(0,sampleAnswers(code).length/3).map(function(x){return"`"+x+"`"}).join(", ")+")":"";
+    var eof=res.err&&/EOFError/.test(res.err),err=res.err&&!eof?res.err:"";
+    if(err){var en=errLineNo(err);if(en)lt=lt.filter(function(x){return x.indexOf("Line "+en+":")!==0})}
+    if(!wantFix){
+      h+="Here is what your program does, step by step:\n\n"+ex.steps.slice(0,25).join("\n")+"\n\n"+ex.ipo+"\n\n";
+      if(err){var pe=parseErr(lastLine(err))||parseErr(err);h+="When I ran it"+ranNote+", it stopped with an error:\n\n"+(pe?explainError(pe.type,pe.msg,errLineNo(err),code):"```\n"+lastLine(err)+"\n```")}
+      else if(res.out&&!/^\s*$/.test(res.out))h+="When I ran it"+ranNote+", the output was:\n```\n"+res.out.replace(/\n$/,"")+"\n```";
+      else if(!eof)h+="When I ran it, it finished without printing anything.";
+      return{md:h,chips:["Fix my code","Explain loops","Explain functions"]};
+    }
+    if(err){
+      var pe2=parseErr(lastLine(err))||parseErr(err);
+      h+="I ran your code"+ranNote+" and found a problem.\n\n"+(pe2?explainError(pe2.type,pe2.msg,errLineNo(err),code):"```\n"+lastLine(err)+"\n```");
+      if(lt.length)h+="\n\n**Other things I noticed:**\n"+lt.map(function(x){return"- "+x}).join("\n");
+    }else if(lt.length){
+      h+="Your code ran"+ranNote+", but I spotted possible problems:\n\n"+lt.map(function(x){return"- "+x}).join("\n")+(res.out?"\n\nIt printed:\n```\n"+res.out.replace(/\n$/,"")+"\n```":"");
+    }else{
+      h+="I ran your code"+ranNote+" and it finished **without any errors**.\n\n"+(res.out?"It printed:\n```\n"+res.out.replace(/\n$/,"")+"\n```\n\n":"")+"If the result is not what you expected, this is a **logic error**. Tell me what you expected, or trace the code line by line, using `print()` to check each variable.";
+    }
+    return{md:h,chips:["Explain this code step by step","What are common Python errors?"]};
+  }
+
+  /* ---------- knowledge-base matching ---------- */
+  var KBX=KB.map(function(t){
+    return{t:t,r:t.k.map(function(k){
+      var end=/\$$/.test(k),w=end?k.slice(0,-1):k,pat="(^|[^a-z0-9])"+rx(w)+(end?"([^a-z0-9]|$)":"");
+      return{re:new RegExp(pat),wt:1+(w.indexOf(" ")>=0?1:0)+(w.length>8?1:0)};
+    })};
+  });
+  function matchKB(q){
+    q=q.toLowerCase();var words=q.split(/\s+/).filter(Boolean).length,sc=[];
+    KBX.forEach(function(x){
+      if(x.t.short&&words>5)return;
+      var s=0,a=-1,b=-1,bw=0;x.r.forEach(function(r){var m=r.re.exec(q);if(m){s+=r.wt;if(r.wt>bw){bw=r.wt;a=m.index;b=m.index+m[0].length}}});
+      if(s>0)sc.push({t:x.t,s:s,a:a,b:b});
+    });
+    sc.sort(function(a,b){return b.s-a.s});
+    if(!sc.length)return[];
+    var out=[sc[0]];
+    var conj=sc[1]&&/\band\b|,|&/.test(q)&&sc[0].s<=4&&(sc[0].b<=sc[1].a||sc[1].b<=sc[0].a);
+    if(sc[1]&&((sc[0].s>=2&&sc[1].s>=Math.max(1,0.5*sc[0].s))||(conj&&sc[1].s>=1))&&!sc[0].t.short&&!sc[1].t.short&&!/^ex\d$/.test(sc[0].t.id)&&!/^ex\d$/.test(sc[1].t.id))out.push(sc[1]);
+    out.sort(function(x,y){return x.a-y.a});
+    return out.map(function(o){return o.t});
+  }
+  var FALLBACK={md:"I am not sure I understood that. I can explain **variables, data types, input/process/output, syntax, conditionals, loops, functions, input() and print(), algorithms and flowcharts, common errors**, and the six exercises on this page.\n\nYou can also **paste Python code** for a step-by-step explanation, or paste an **error message** and I will help fix it.",
+    chips:["What is programming?","Explain this code step by step","What are common Python errors?"]};
+  var lastTopic=null;
+
+  async function builtin(text){
+    var code=extractCode(text);
+    if(code)return handleCode(code,text);
+    if(hasErrorText(text)){
+      var pe=parseErr(text);
+      if(pe)return{md:explainError(pe.type,pe.msg,null,null),chips:["Fix my code","What are common Python errors?"]};
+    }
+    var em=text.match(/\b(syntax|indentation|name|type|value|zerodivision|index|key|attribute|unboundlocal|eof|recursion|tab)\s*error\b/i);
+    if(em){var key=em[1].charAt(0).toUpperCase()+em[1].slice(1).toLowerCase();key=({Zerodivision:"ZeroDivision",Unboundlocal:"UnboundLocal",Eof:"EOF"})[key]||key;
+      if(ERR[key+"Error"])return{md:explainError(key+"Error","",null,null),chips:["Fix my code","What are common Python errors?"]}}
+    if(/\b(step by step|line by line|walk me through|explain this code|explain my code|explain a program|explain the code)\b/i.test(text)&&!code)
+      return{md:"Paste your Python code in your next message and I will explain it **line by line**, run it, and summarize it as input, process, and output. For example:\n```python\nname = input(\"Name: \")\nprint(\"Hi,\", name)\n```",chips:["What is programming?","Explain loops"]};
+    if(/\b(fix|debug|find the (bug|error))\b/i.test(text)&&/\b(my|this)\b.*\b(code|program)\b|^fix my code/i.test(text)&&!code)
+      return{md:"Paste your code (and the error message if you have one) in your next message. I will run it, find the problem, and explain how to fix it.",chips:["What are common Python errors?"]};
+    if(/(infinite|never end|never stop|stuck|forever)/i.test(text)&&/\bloop|while|program\b/i.test(text))
+      return{md:"A loop that never ends usually means its condition never becomes False.\n\n- In a `while` loop, make sure something **inside** the loop changes the variable in the condition.\n- Check the direction: counting **down** needs `count = count - 1`, not `+`.\n- Use `break` to leave a loop on purpose.\n```python\ncount = 3\nwhile count > 0:\n    print(count)\n    count = count - 1   # without this line, the loop never ends\n```\nIn the code editor, the **Stop** button ends a runaway program.",chips:["Explain loops","Fix my code"]};
+    var ts=matchKB(text);
+    if(!ts.length&&/^(example|another example|show me an example|more|why|can you give)/i.test(text.trim())&&lastTopic)ts=[lastTopic];
+    if(!ts.length)return FALLBACK;
+    lastTopic=ts[0];
+    return{md:ts.map(function(x){return x.a}).join("\n\n"),chips:ts[0].chips||[]};
+  }
+
+  /* ---------- optional real AI model ---------- */
+  var hist=[];
+  async function askAI(text){
+    var mode=$("cbMode").value;
+    hist.push({role:"user",content:text});var msgs=hist.slice(-10);
+    if(mode==="claude"){
+      var key=$("cbKey").value.trim();if(!key)throw new Error("Enter your API key in the AI settings first.");
+      var r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+        body:JSON.stringify({model:$("cbModel").value.trim()||"claude-haiku-5-5",max_tokens:800,system:SYS,messages:msgs})});
+      var d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||("HTTP "+r.status));
+      var out=(d.content||[]).map(function(b){return b.text||""}).join("");hist.push({role:"assistant",content:out});return out;
+    }
+    var url=$("cbUrl").value.trim();if(!/^https:\/\//.test(url))throw new Error("Enter your proxy URL (it must start with https://).");
+    var r2=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({system:SYS,messages:msgs})});
+    var d2=await r2.json();if(!r2.ok)throw new Error(d2.error||("HTTP "+r2.status));
+    var o2=d2.reply||d2.text||"";hist.push({role:"assistant",content:o2});return o2;
+  }
+
+  /* ---------- UI ---------- */
+  function $(id){return document.getElementById(id)}
+  var log=$("cbLog"),inp=$("cbInput"),send=$("cbSend"),chips=$("cbChips"),busy=false;
+  function addMsg(kind,html,isHtml){
+    var d=document.createElement("div");d.className="msg "+kind;
+    var b=document.createElement("div");b.className="bub";
+    if(isHtml)b.innerHTML=html;else b.textContent=html;
+    d.appendChild(b);log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+  }
+  function setChips(list){
+    chips.innerHTML="";
+    (list||[]).slice(0,4).forEach(function(c){
+      var b=document.createElement("button");b.type="button";b.textContent=c;b.addEventListener("click",function(){submit(c)});chips.appendChild(b);
+    });
+  }
+  async function submit(text){
+    text=(text||"").trim();if(!text||busy)return;
+    busy=true;send.disabled=true;inp.value="";inp.style.height="";setChips([]);
+    addMsg("user",text,false);
+    var t=addMsg("bot","<span class=\"dots\" aria-label=\"The tutor is typing\"><i></i><i></i><i></i></span>",true);
+    var reply;
+    try{
+      if($("cbMode").value!=="builtin"){
+        try{var a=await askAI(text);reply={md:a,chips:["Explain this code step by step","What are common Python errors?"]}}
+        catch(e){hist.pop();reply=await builtin(text);reply.note="AI model unavailable ("+String(e.message||e)+"). Using the built-in tutor instead."}
+      }else reply=await builtin(text);
+    }catch(err){reply={md:"Something went wrong while preparing that answer. Please try rephrasing your question.",chips:[]}}
+    t.querySelector(".bub").innerHTML=(reply.note?'<p class="note">'+esc(reply.note)+'</p>':"")+md(reply.md);
+    log.scrollTop=log.scrollHeight;setChips(reply.chips);busy=false;send.disabled=false;inp.focus({preventScroll:true});
+  }
+  $("cbForm").addEventListener("submit",function(e){e.preventDefault();submit(inp.value)});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submit(inp.value)}});
+  inp.addEventListener("input",function(){inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,200)+"px"});
+  log.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".cbbtn");if(b&&window.pyOpenInEditor)window.pyOpenInEditor(CODES[+b.getAttribute("data-c")]+"\n","","Code from the tutor")});
+  $("cbClear").addEventListener("click",function(){log.innerHTML="";hist=[];lastTopic=null;welcome()});
+  function modeUI(){
+    var m=$("cbMode").value;
+    $("cbClaude").hidden=m!=="claude";$("cbProxy").hidden=m!=="proxy";
+    $("cbPill").textContent=m==="builtin"?"Built-in tutor":m==="claude"?"AI model: Claude":"AI model: custom proxy";
+    $("cbPill").className="pill "+(m==="builtin"?"ready":"loading");
+  }
+  $("cbMode").addEventListener("change",modeUI);
+  function welcome(){
+    var d=addMsg("bot",md("Hi! I am your **Python tutor**. I can explain programming concepts, walk through a program **line by line**, run your code, and help you **find and fix errors**.\n\nTry a button below, type a question, or paste some Python code."),true);
+    setChips(["What is programming?","Explain variables and data types","Explain input, process, and output","What are common Python errors?"]);
+  }
+  document.querySelectorAll(".cbq").forEach(function(b){b.addEventListener("click",function(){submit(b.getAttribute("data-q"))})});
+  var SAMPLE="total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(\"Total:\", total)";
+  if($("cbSample"))$("cbSample").addEventListener("click",function(){submit("Explain this program:\n```python\n"+SAMPLE+"\n```")});
+  modeUI();welcome();
+  window.__tutor={builtin:builtin,md:md,explainCode:explainCode,lint:lint,extractCode:extractCode,matchKB:matchKB};
 })();
 </script>
 </body>
